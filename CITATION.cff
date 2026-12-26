@@ -48,10 +48,7 @@ keywords:
   - ERO1A
 repository-code: "https://github.com/jacobach5025-blip/erfad-6bt-holo-audit"   # replace jacobach5025-blip with the GitHub account that hosts the repository
 url: "https://github.com/jacobach5025-blip/erfad-6bt-holo-audit"
-identifiers:
-  - type: other
-    value: "Zenodo DOI to be assigned at release"
-    description: "Zenodo archive of this repository (v1.3)"
+doi: 10.5281/zenodo.25646247   # Version DOI (v1.3). Concept DOI (all versions): 10.5281/zenodo.25646246
 references:
   - type: generic
     title: "Independent 3D Structural, Evolutionary, and Secretome Audit of Human ERFAD (FOXRED2) and ERp90 (TXNDC16) as a Candidate Tryptophan 6-Brominase"
