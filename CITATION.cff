@@ -9,12 +9,19 @@ abstract: >-
   v1.2: Arg403 reinterpreted as a fully buried polar loop staple — SASA 0.0 Å², five short polar contacts (candidate H-bonds; no
   hydrogens so angles unverified; His400 O 3.48 Å borderline), no Arg403–Asp98 salt bridge,
   the proposed relay chain broken at three sites — with DarH/OroF/FMO comparison, full 5,992-record MSA statistics,
-  gnomAD v4 / ClinVar human variants, hypothesis verdict and prepared AF3 R403A/K/Q/E mutant jobs).
+  gnomAD v4 / ClinVar human variants, hypothesis verdict and prepared AF3 R403A/K/Q/E mutant jobs; v1.3: ERO1A rs145600547
+  vs TXNDC16 rs117463339 linkage-disequilibrium re-check (Ensembl REST, GRCh38, 1000 Genomes Phase 3 — EUR D′ 0.960 /
+  r² 0.721, EAS D′ 0.741 / r² 0.098, 133,687 bp apart), Arg403 analysis code and check data shipped, AF3 mutant inputs
+  completed — seed stated in inputs/04 and new inputs/05_af3_erp90_a180g.json, ERp90 Ala180→Gly, seed 1356536054).
 authors:
   - name: "Gilboda (@gilboda1)"
     alias: gilboda1
-version: "1.2"
+version: "1.3"
 date-released: 2026-12-26
+# v1.3 (2026-12-26): ERO1A rs145600547 vs TXNDC16 rs117463339 LD re-check (scripts/check_ero1a_ld.py → results/ero1a_ld.json;
+# EUR D′ 0.960 r² 0.721, ALL 0.915/0.480, EAS 0.741/0.098; 133,687 bp); Arg403 scripts/data shipped (scripts/arg403,
+# results/arg403); inputs/04 modelSeeds [2058680146] stated; new inputs/05_af3_erp90_a180g.json (ERp90 Ala180→Gly, seed
+# 1356536054); no v1.0–v1.2 number changed.
 # v1.2 (2026-12-26 11:50 KST): Arg403 "relay axis" corrected to a buried polar loop staple (SASA 0.0 Å²; five candidate H-bonds;
 # no Arg403–Asp98 salt bridge; relay chain broken at three sites); DarH Arg347 / OroF R386-D93 comparison; full MSA
 # 99.64 % non-gap R; gnomAD v4 R403Q 24/1,613,828; hypothesis verdict; AF3 R403A/K/Q/E mutant job JSON (not yet run).
@@ -37,12 +44,14 @@ keywords:
   - buried polar loop staple
   - Arg403
   - DarH
+  - linkage disequilibrium
+  - ERO1A
 repository-code: "https://github.com/jacobach5025-blip/erfad-6bt-holo-audit"   # replace jacobach5025-blip with the GitHub account that hosts the repository
 url: "https://github.com/jacobach5025-blip/erfad-6bt-holo-audit"
 identifiers:
   - type: other
     value: "Zenodo DOI to be assigned at release"
-    description: "Zenodo archive of this repository (v1.2)"
+    description: "Zenodo archive of this repository (v1.3)"
 references:
   - type: generic
     title: "Independent 3D Structural, Evolutionary, and Secretome Audit of Human ERFAD (FOXRED2) and ERp90 (TXNDC16) as a Candidate Tryptophan 6-Brominase"

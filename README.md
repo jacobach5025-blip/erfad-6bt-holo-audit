@@ -13,13 +13,15 @@ An open-science, reproducible computational audit of **Claude Conjecture #292** 
 for its role in protein degradation, may also brominate tryptophan"* — built on four **AlphaFold Server** jobs of the
 assembled **ERFAD (`FOXRED2`, Q8IWF2) + ERp90 (`TXNDC16`, Q9P2K2) + FAD + NADPH** holo complex.
 
-**Author:** Gilboda (@gilboda1), Ph.D. · **Version 1.2 · 2026-12-26** · **업데이트: 2026-12-26 11:50 KST** · **Status:** computational preprint (not peer reviewed; no wet-lab data)
+**Author:** Gilboda (@gilboda1), Ph.D. · **Version 1.3 · 2026-12-26** · **업데이트: 2026-12-26 12:22 KST** · **Status:** computational preprint (not peer reviewed; no wet-lab data)
 
 > **v1.2 correction (업데이트: 2026-12-26 11:50 KST).** v1.1 described the hyper-conserved ERFAD **Arg403** as the head of a surface-to-flavin "relay axis". A v1.2 3D re-analysis shows that Arg403 is a **fully buried core residue (SASA 0.0 Å²)** forming a **buried polar loop staple** (five short polar contacts — candidate H-bonds: Leu95 O 2.57, Asp98 O 2.86, Ser101 O 2.81, Tyr404 OH 2.83, His400 O 3.48 Å borderline; no hydrogens in AF3 coordinates, so donor–H–acceptor angles are unverified), **not a salt bridge** (Arg403 NH1–Asp98 backbone O 2.86 Å; OD1 4.27 Å, OD2 5.07 Å; Asp98 OD2–Ser101 OG 2.44 Å) and **not a relay** (the proposed chain is broken at three sites: Tyr404–Asn100 8.62 Å; Asn100–His400 side chain 7.13 Å; His400–FAD-C4a 8.22 Å; Phe402–Tyr404 not π-stacking, centroid 9.90 Å, 59.7°). All v1.0/v1.1 numbers unrelated to this interpretation (confidence, gate, interface, pocket scan, escape-ray fix, NADPH gate null result) are unchanged. See MANUSCRIPT.md §3.5 and §4.4, and `results/summary_tables.md` Tables 7–9 (Tables 6–8 of the Korean edition).
 
+> **v1.3 update (업데이트: 2026-12-26 12:22 KST).** Four additions; **no v1.0–v1.2 number changes**. (1) **ERO1A vs TXNDC16 linkage-disequilibrium (LD) re-check** — live Ensembl REST query (GRCh38, 1000 Genomes Phase 3; `scripts/check_ero1a_ld.py` → `results/ero1a_ld.json`): ERO1A `rs145600547` (14:52,648,633–52,648,636) lies **133,687 bp (133.7 kb)** from TXNDC16 `rs117463339` p.Ala180Gly (14:52,514,946) and is in strong LD in Europeans (**EUR D′ 0.960, r² 0.721**; ALL 0.915 / 0.480) but nearly independent in East Asians (**EAS D′ 0.741, r² 0.098**). The ERO1A H₂O₂ hypothesis (Sekula et al., 2020) is therefore most parsimoniously an **LD shadow** of TXNDC16 Ala180Gly in European cohorts; conditional regression is still required, and EAS cohorts can separate the two loci (MANUSCRIPT.md §2.8, §3.7, Table 9). (2) **Arg403 analysis code and check data** shipped in the package: `scripts/arg403/{struct_utils,align_darh,msa_analysis}.py` (logic unchanged; header path notes only) and `results/arg403/{arg403_summary.json,msa_arg403_summary.json,arg403_contacts_all.csv}`. (3) **AF3 mutant inputs completed**: `inputs/04_af3_arg403_mutants.json` now states the J2 seed `"modelSeeds": [2058680146]` in all four jobs; the new `inputs/05_af3_erp90_a180g.json` is the full J1 five-chain assembly with ERp90 **Ala180→Gly** (mature index 152; 173–187 `HRAVMEAAFVYGTTY` → `HRAVMEAGFVYGTTY`) and `"modelSeeds": [1356536054]` (prepared, not yet run). (4) `MANUSCRIPT.md`, `README.md`, `CITATION.cff`, `results/summary_tables.md` and `MANUSCRIPT_KO.pdf` synchronised to v1.3.
+
 ---
 
-## Key findings (4)
+## Key findings (5)
 
 1. **A closed holo active site.** In the holo six-mer (ERFAD + FAD + NADPH, peptide removed) ERFAD–FAD and ERFAD–NADPH
    pair ipTM are **0.98 / 0.97** (PAE_min 0.93 / 1.12 Å); FAD(N5)–NADPH(C4N) is **4.91 Å** (4.82–4.95 Å across models) and the
@@ -57,6 +59,29 @@ assembled **ERFAD (`FOXRED2`, Q8IWF2) + ERp90 (`TXNDC16`, Q9P2K2) + FAD + NADPH*
    No straight-line tunnel exists in the static holo model; **curved tunnels and dynamic opening of the Ile79–Phe398 gate are not
    excluded** and remain hypotheses for MD/experiment — in these static models no NADPH-dependent gate-opening difference is
    observed (J2 3.93–4.71 Å vs J3 4.30–4.48 Å).
+5. **The ERO1A 6-BT locus is most likely an LD shadow of TXNDC16 Ala180Gly in Europeans (v1.3).** ERO1A `rs145600547`
+   (intron_variant, MAF 0.0249, 14:52,648,633–52,648,636) is 133,687 bp (133.7 kb) from TXNDC16 `rs117463339` p.Ala180Gly
+   (14:52,514,946); 1000 Genomes Phase 3 LD is strong in Europeans (D′ 0.960, r² 0.721; ALL 0.915 / 0.480) but nearly zero in
+   East Asians (D′ 0.741, r² 0.098; AFR 0.874 / 0.678, AMR 1.000 / 0.495, SAS 0.885 / 0.448). No LD estimate exists for
+   rs141268117 (p.Thr186Ser, 133,704 bp) or rs61744423 (p.Asp564Gly, 191,531 bp) — null. Conditional regression on both
+   variants (GCKD/ARIC) is still needed to exclude an independent ERO1A effect; EAS cohorts can separate the signals.
+
+### Changes in v1.3 (업데이트: 2026-12-26 12:22 KST)
+
+- **New LD script and results:** `scripts/check_ero1a_ld.py` (standard library only; re-calls Ensembl REST `/variation`, `/vep`
+  and `/ld/human/pairwise/...?population_name=1000GENOMES:phase_3:{POP}`) → `results/ero1a_ld.json` (coordinates, consequences,
+  amino-acid changes, distances, r² / D′ for EUR, ALL, EAS primary + AFR, AMR, SAS context).
+- **New manuscript sections:** §2.8 (LD methods), §3.7 + Table 9 (LD results), discussion paragraph, limitation 8, refs 27–29
+  (Sekula 2020; 1000 Genomes Phase 3; Ensembl REST).
+- **Arg403 code/data copied into the package (v1.3):** `scripts/arg403/struct_utils.py`, `align_darh.py`, `msa_analysis.py`;
+  `results/arg403/arg403_summary.json`, `msa_arg403_summary.json`, `arg403_contacts_all.csv`. Logic unchanged — only header
+  path notes were added (the scripts expect the AF3 working folders `af3/msas/..._chains_a.a3m`, `sim/Q8IWF2.pdb`,
+  `sim/A0A166ZN72.pdb`, and a copy/symlink of `scripts/arg403/` as `./arg403`).
+- **AF3 inputs:** `inputs/04_af3_arg403_mutants.json` — `"modelSeeds": [2058680146]` (the J2 seed) added to all four jobs;
+  **new** `inputs/05_af3_erp90_a180g.json` — single job, J1 five-chain composition, ERp90 Ala180→Gly at mature index 152
+  (0-based; UniProt 180 − 27 − 1), `"modelSeeds": [1356536054]`. Substitution verified: residues 173–187
+  `HRAVMEAAFVYGTTY` → `HRAVMEAGFVYGTTY`; 165–195 `VRAIGIPEHRAVMEAAFVYGTTYQFVLTTEI` → `VRAIGIPEHRAVMEAGFVYGTTYQFVLTTEI`
+  (797/798 residues identical to input 01).
 
 ### Changes in v1.2 (업데이트: 2026-12-26 11:50 KST)
 
@@ -100,16 +125,21 @@ All numbers are recomputed from the raw AlphaFold Server output by one script �
 | Path | Content |
 | --- | --- |
 | [`MANUSCRIPT.md`](MANUSCRIPT.md) | English preprint (Abstract, Introduction, Methods, Results, Discussion, Limitations, Data & Code Availability, References, AF3 Terms Notice) |
-| [`MANUSCRIPT_KO.pdf`](MANUSCRIPT_KO.pdf) | Korean research-paper edition v1.2 (17 pages, A4, 4 figures, 11 tables, `업데이트: 2026-12-26 11:50 KST` on cover/header/footer/version history) |
+| [`MANUSCRIPT_KO.pdf`](MANUSCRIPT_KO.pdf) | Korean research-paper edition v1.3 (20 pages, A4, 4 figures, 12 tables, `업데이트: 2026-12-26 12:22 KST` on cover/header/footer/version history) |
 | [`inputs/01_erfad_erp90_fad_ndp_npb29.json`](inputs/01_erfad_erp90_fad_ndp_npb29.json) | AlphaFold Server job JSON — ERFAD + ERp90 + NPB(25–53) + FAD + NADPH (run 1; seed 1356536054) |
 | [`inputs/02_erfad_fad_ndp_npb6mer.json`](inputs/02_erfad_fad_ndp_npb6mer.json) | AlphaFold Server job JSON — ERFAD + NPB 6-mer (`WYKPAA`) + FAD + NADPH (seed 2058680146) |
 | [`inputs/03_erfad_fad_npb6mer_nondp.json`](inputs/03_erfad_fad_npb6mer_nondp.json) | AlphaFold Server job JSON — ERFAD + NPB 6-mer + FAD, **no NADPH** (seed 60651066) |
-| [`inputs/04_af3_arg403_mutants.json`](inputs/04_af3_arg403_mutants.json) | AlphaFold Server job JSON **array** (4 jobs, v1.2): ERFAD R403A / R403K / R403Q / R403E + NPB 6-mer + FAD + NADPH — prepared, not yet run |
+| [`inputs/04_af3_arg403_mutants.json`](inputs/04_af3_arg403_mutants.json) | AlphaFold Server job JSON **array** (4 jobs, v1.2; v1.3 adds `"modelSeeds": [2058680146]` = J2 seed to every job): ERFAD R403A / R403K / R403Q / R403E + NPB 6-mer + FAD + NADPH — prepared, not yet run |
+| [`inputs/05_af3_erp90_a180g.json`](inputs/05_af3_erp90_a180g.json) | AlphaFold Server job JSON (v1.3, single job): J1 five-chain assembly with ERp90 **Ala180→Gly** (mature index 152) + `"modelSeeds": [1356536054]` — prepared, not yet run |
 | [`scripts/analyze_af3_suite.py`](scripts/analyze_af3_suite.py) | Single reproducibility script — recalculates every v1.1 number in the manuscript |
 | [`scripts/make_figures.py`](scripts/make_figures.py) | Regenerates Figures 1–4 from the verified JSON (+ MSA / holo CIF for two panels) |
+| [`scripts/check_ero1a_ld.py`](scripts/check_ero1a_ld.py) | v1.3 — re-queries Ensembl REST (GRCh38, 1000 Genomes Phase 3) for the ERO1A rs145600547 / TXNDC16 LD check → `results/ero1a_ld.json` (stdlib only) |
+| [`scripts/arg403/`](scripts/arg403) | v1.3 — Arg403 3D anatomy code: `struct_utils.py`, `align_darh.py`, `msa_analysis.py` (logic unchanged from the v1.2 analysis; header path notes only) |
+| [`results/ero1a_ld.json`](results/ero1a_ld.json) | v1.3 — GRCh38 coordinates, consequences, distances and pairwise LD (EUR / ALL / EAS primary; AFR / AMR / SAS context) |
+| [`results/arg403/`](results/arg403) | v1.3 — Arg403 check data: `arg403_summary.json`, `msa_arg403_summary.json`, `arg403_contacts_all.csv` (270 contact rows + header) |
 | [`results/verified_numbers.json`](results/verified_numbers.json) | Machine-readable results of the script (confidences, geometry, interface, conservation, cavities, rays) |
 | [`results/verified_numbers.md`](results/verified_numbers.md) | Markdown summary emitted by the same script run |
-| [`results/summary_tables.md`](results/summary_tables.md) | Curated result tables |
+| [`results/summary_tables.md`](results/summary_tables.md) | Curated result tables (Tables 1–10 incl. v1.3 LD) |
 | [`figures/`](figures) | `fig1_af3_runs_comparison.png`, `fig2_conservation.png`, `fig3_interface_relay.png`, `fig4_pocket_escape.png` (Figure 2 and 3 labels retain the v1.1 word "relay"; values unchanged, interpretation corrected in v1.2) |
 | [`terms_of_use.md`](terms_of_use.md) | AlphaFold Server Output Terms of Use (verbatim) |
 | [`NOTICE.md`](NOTICE.md) | Compliance notice (AF3 terms clause 4) and attribution |
@@ -141,9 +171,18 @@ python3 scripts/analyze_af3_suite.py \
   --out results/verified_numbers.json --md results/verified_numbers.md
 
 python3 scripts/make_figures.py --msa-erfad path/to/..._a.a3m --holo6 path/to/af3_6mer
+
+# v1.3 — ERO1A rs145600547 vs TXNDC16 LD, from a live Ensembl REST query (runs as-is; stdlib only)
+python3 scripts/check_ero1a_ld.py --out results/ero1a_ld.json
+
+# v1.3 — Arg403 3D anatomy (run from a working dir holding the AF3 folders named in each script header;
+#        copy or symlink scripts/arg403/ as ./arg403)
+python3 scripts/arg403/msa_analysis.py     # needs af3/msas/fold_erfad_erp90_fad_ndp_npb29_unpaired_msa_chains_a.a3m
+python3 scripts/arg403/align_darh.py      # needs sim/Q8IWF2.pdb and sim/A0A166ZN72.pdb
 ```
 
-How to obtain the AF3 outputs: submit the three JSON files in `inputs/` to the AlphaFold Server web UI (each returns
+How to obtain the AF3 outputs: submit the job JSON files in `inputs/` (01–03 = the four reported jobs; 04 and 05 = prepared
+mutant jobs, not yet run) to the AlphaFold Server web UI (each returns
 five models, `*_summary_confidences_*.json` and `*_model_*.cif`, plus `msas/*.a3m` in the ZIP). The apo gate reference
 (5.59 Å) is measured on the AlphaFold DB v6 model of `Q8IWF2` (`AF-Q8IWF2-F1-model_v6.pdb`).
 
@@ -182,7 +221,7 @@ the FAD pocket, and the burial of `Ile336`/`Val177`.
   year         = {2026},
   month        = dec,
   publisher    = {Zenodo},
-  version      = {1.2},
+  version      = {1.3},
   doi          = {10.5281/zenodo.XXXXXXXXX}
 }
 ```
@@ -203,8 +242,9 @@ See [`CITATION.cff`](CITATION.cff) for the machine-readable record.
 
 > 본 저장소는 Anthropic **Claude Conjecture #292**("인간 ERFAD는 단백질 분해 관여 플라보단백질이지만 트립토판을 브롬화할 수도 있다")를
 > 위해 **AlphaFold Server**로 ERFAD(`FOXRED2`)·ERp90(`TXNDC16`)·FAD·NADPH **holo 복합체**를 4회 모델링하고, 그 원시 출력에서
-> 모든 수치를 단일 스크립트로 재계산한 **오픈사이언스 패키지**입니다(2026-12-26, v1.2, Gilboda @gilboda1, 약학박사 · **업데이트: 2026-12-26 11:50 KST**).
+> 모든 수치를 단일 스크립트로 재계산한 **오픈사이언스 패키지**입니다(2026-12-26, v1.3, Gilboda @gilboda1, 약학박사 · **업데이트: 2026-12-26 12:22 KST**).
 > **v1.2 정정:** v1.1의 "ARG403 릴레이 축" 해석을 **매몰형 극성 루프 스테이플**로 바로잡았습니다(Arg403 SASA 0.0 Å², FAD-C4a 12.74 Å, 후보 H-bond 5개, 염교 불성립, 릴레이 경로 3곳 단절).
+> **v1.3 추가:** ERO1A `rs145600547`(14:52,648,633–52,648,636)은 TXNDC16 `rs117463339` p.Ala180Gly(14:52,514,946)와 **133,687 bp(133.7 kb)** 떨어져 있고, 1000G Phase 3 LD는 유럽인 **D′ 0.960 · r² 0.721**(ALL 0.915 · 0.480)로 강하지만 동아시아인 **D′ 0.741 · r² 0.098**로 거의 독립입니다 — Sekula 2020의 ERO1A H₂O₂ 가설은 유럽 코호트에서 **TXNDC16 Ala180Gly의 LD 그림자**일 가능성이 가장 크며(조건부 회귀 필요), EAS 코호트에서 두 신호를 분리 검증할 수 있습니다. Arg403 분석 코드·검산 데이터 동봉, `inputs/04`에 `modelSeeds: [2058680146]` 명시, `inputs/05_af3_erp90_a180g.json`(ERp90 Ala180→Gly, seed 1356536054) 신규 추가.
 
 **핵심 결과 4줄**
 
@@ -230,6 +270,11 @@ See [`CITATION.cff`](CITATION.cff) for the machine-readable record.
    FAD-C4a에서도 FAD 원자를 제외하면 **0/200**(중앙 2.25 Å, 최대 11.25 Å; v1.1 수정). 정적 holo 모델에 직선 통로가 없다는 뜻이며,
    **곡선형 터널이나 Ile79–Phe398 게이트의 동적 개방은 배제하지 않는다** — 게이트 개폐와 동적 기질 진입은 MD·실험으로
    검증할 가설이다.
+5. **ERO1A 신호는 유럽인에서 TXNDC16 Ala180Gly의 LD 그림자** — ERO1A `rs145600547`(intron_variant, MAF 0.0249,
+   14:52,648,633–52,648,636)과 TXNDC16 `rs117463339` p.Ala180Gly(14:52,514,946)의 거리는 **133,687 bp(133.7 kb)**;
+   1000G Phase 3 LD **EUR D′ 0.960 · r² 0.721**, ALL 0.915 · 0.480, **EAS D′ 0.741 · r² 0.098**(AFR 0.874 · 0.678,
+   AMR 1.000 · 0.495, SAS 0.885 · 0.448). rs141268117(p.Thr186Ser, 133,704 bp)·rs61744423(p.Asp564Gly, 191,531 bp)는
+   LD 추정값 없음(null). 조건부 회귀 전에는 ERO1A 독립 효과를 0으로 둘 수 없고, EAS 코호트가 분리 검증 인구다(v1.3).
 
 **재현 방법**: `python3 scripts/analyze_af3_suite.py --run5 … --run5b … --holo6 … --nondp … --msa-erfad … --msa-erp90 … --apo-pdb …`
 (**AutoDock·Glide 등 자동 도킹 툴은 사용하지 않았음**). 원본 AF3 대용량 출력(ZIP·mmCIF·A3M)은 재배포하지 않으며
