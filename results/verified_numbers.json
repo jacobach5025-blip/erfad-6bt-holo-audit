@@ -1,0 +1,1183 @@
+{
+ "inputs": {
+  "run5": "research/erfad-6bt/af3",
+  "run5b": "research/erfad-6bt/af3_run2",
+  "holo6": "research/erfad-6bt/af3_6mer",
+  "nondp": "research/erfad-6bt/af3_nondp",
+  "msa_erfad": "research/erfad-6bt/af3/msas/fold_erfad_erp90_fad_ndp_npb29_unpaired_msa_chains_a.a3m",
+  "msa_erp90": "research/erfad-6bt/af3/msas/fold_erfad_erp90_fad_ndp_npb29_unpaired_msa_chains_b.a3m",
+  "apo_pdb": "research/erfad-6bt/sim/Q8IWF2.pdb"
+ },
+ "runs": {
+  "full5_run1": {
+   "overall_model0": {
+    "iptm": 0.78,
+    "ptm": 0.69,
+    "ranking_score": 0.82,
+    "has_clash": 0.0,
+    "fraction_disordered": 0.13
+   },
+   "pairs_model0": {
+    "ERFAD-FAD": {
+     "iptm": 0.91,
+     "pae_min": 1.57,
+     "pae_min_directed": [
+      1.57,
+      1.75
+     ]
+    },
+    "ERFAD-NDP": {
+     "iptm": 0.88,
+     "pae_min": 2.11,
+     "pae_min_directed": [
+      2.11,
+      3.58
+     ]
+    },
+    "ERFAD-ERP90": {
+     "iptm": 0.79,
+     "pae_min": 1.83,
+     "pae_min_directed": [
+      2.04,
+      1.83
+     ]
+    },
+    "FAD-NDP": {
+     "iptm": 0.69,
+     "pae_min": 2.07,
+     "pae_min_directed": [
+      2.07,
+      3.19
+     ]
+    },
+    "ERFAD-PEPTIDE": {
+     "iptm": 0.16,
+     "pae_min": 23.66,
+     "pae_min_directed": [
+      24.56,
+      23.66
+     ]
+    },
+    "ERP90-FAD": {
+     "iptm": 0.76,
+     "pae_min": 5.64,
+     "pae_min_directed": [
+      5.64,
+      7.19
+     ]
+    }
+   },
+   "geometry_ranges_models_0_4": {
+    "gate_I79_CD1_F398_CE1": [
+     4.06,
+     4.5
+    ],
+    "FAD_N5_to_NDP_C4N": [
+     4.67,
+     4.91
+    ],
+    "FAD_C4a_to_NDP_C4N": [
+     5.85,
+     6.12
+    ],
+    "E227_to_NDP_C4N": [
+     2.71,
+     2.96
+    ],
+    "peptide_W1_indole_to_C4a": [
+     31.63,
+     76.79
+    ]
+   },
+   "overall_iptm_range": [
+    0.76,
+    0.78
+   ],
+   "geometry_model0": {
+    "plddt_FAD_C4a": 91.81,
+    "FAD_C4a_xyz": [
+     -16.811,
+     -22.048,
+     -5.701
+    ],
+    "gate_I79_CD1_F398_CE1": 4.06,
+    "I79_to_C4a": 4.32,
+    "F398_to_C4a": 4.84,
+    "plddt_NDP_C4N": 83.61,
+    "FAD_N5_to_NDP_C4N": 4.91,
+    "FAD_C4a_to_NDP_C4N": 6.12,
+    "E227_to_NDP_C4N": 2.71,
+    "N223_to_NDP_C4N": 3.83,
+    "I336_to_NDP_C4N": 12.07,
+    "disulfide_C34_C175": 1.89,
+    "disulfide_C601_C615": 1.98,
+    "ERp90_disulfide_C84_C93": 1.91,
+    "ERp90_disulfide_C216_C226": 2.03,
+    "ERp90_disulfide_C449_C456": 1.93,
+    "chamber_to_C4a": {
+     "79": 4.32,
+     "80": 5.02,
+     "99": 7.77,
+     "100": 7.03,
+     "223": 8.09,
+     "227": 7.92,
+     "260": 8.01,
+     "341": 9.37,
+     "400": 8.22,
+     "403": 12.74,
+     "398": 4.84
+    },
+    "ERFAD_gwas": {
+     "336": {
+      "to_C4a": 17.59,
+      "to_NDP_C4N": 12.07
+     },
+     "177": {
+      "to_C4a": 26.18,
+      "to_NDP_C4N": 30.79
+     }
+    },
+    "peptide_length": 29,
+    "peptide_W1_indole_to_C4a": 58.08,
+    "peptide_W1_all_to_C4a": 58.08
+   }
+  },
+  "full5_run2": {
+   "overall_model0": {
+    "iptm": 0.75,
+    "ptm": 0.67,
+    "ranking_score": 0.8,
+    "has_clash": 0.0,
+    "fraction_disordered": 0.12
+   },
+   "pairs_model0": {
+    "ERFAD-FAD": {
+     "iptm": 0.88,
+     "pae_min": 2.03,
+     "pae_min_directed": [
+      2.03,
+      2.25
+     ]
+    },
+    "ERFAD-NDP": {
+     "iptm": 0.85,
+     "pae_min": 2.89,
+     "pae_min_directed": [
+      2.89,
+      4.48
+     ]
+    },
+    "ERFAD-ERP90": {
+     "iptm": 0.77,
+     "pae_min": 1.95,
+     "pae_min_directed": [
+      2.28,
+      1.95
+     ]
+    },
+    "FAD-NDP": {
+     "iptm": 0.61,
+     "pae_min": 2.67,
+     "pae_min_directed": [
+      2.67,
+      4.32
+     ]
+    },
+    "ERFAD-PEPTIDE": {
+     "iptm": 0.14,
+     "pae_min": 23.68,
+     "pae_min_directed": [
+      25.72,
+      23.68
+     ]
+    },
+    "ERP90-FAD": {
+     "iptm": 0.72,
+     "pae_min": 6.68,
+     "pae_min_directed": [
+      6.68,
+      8.94
+     ]
+    }
+   },
+   "geometry_ranges_models_0_4": {
+    "gate_I79_CD1_F398_CE1": [
+     4.03,
+     4.57
+    ],
+    "FAD_N5_to_NDP_C4N": [
+     4.69,
+     5.03
+    ],
+    "FAD_C4a_to_NDP_C4N": [
+     5.89,
+     6.25
+    ],
+    "E227_to_NDP_C4N": [
+     2.45,
+     2.85
+    ],
+    "peptide_W1_indole_to_C4a": [
+     33.83,
+     55.8
+    ]
+   },
+   "overall_iptm_range": [
+    0.74,
+    0.75
+   ],
+   "geometry_model0": {
+    "plddt_FAD_C4a": 87.23,
+    "FAD_C4a_xyz": [
+     -35.288,
+     -2.685,
+     5.6
+    ],
+    "gate_I79_CD1_F398_CE1": 4.33,
+    "I79_to_C4a": 4.3,
+    "F398_to_C4a": 4.98,
+    "plddt_NDP_C4N": 75.26,
+    "FAD_N5_to_NDP_C4N": 5.03,
+    "FAD_C4a_to_NDP_C4N": 6.25,
+    "E227_to_NDP_C4N": 2.8,
+    "N223_to_NDP_C4N": 3.99,
+    "I336_to_NDP_C4N": 11.88,
+    "disulfide_C34_C175": 1.89,
+    "disulfide_C601_C615": 2.01,
+    "ERp90_disulfide_C84_C93": 1.9,
+    "ERp90_disulfide_C216_C226": 2.12,
+    "ERp90_disulfide_C449_C456": 1.96,
+    "chamber_to_C4a": {
+     "79": 4.3,
+     "80": 5.14,
+     "99": 7.79,
+     "100": 7.08,
+     "223": 8.23,
+     "227": 8.05,
+     "260": 8.06,
+     "341": 9.1,
+     "400": 8.32,
+     "403": 12.78,
+     "398": 4.98
+    },
+    "ERFAD_gwas": {
+     "336": {
+      "to_C4a": 17.67,
+      "to_NDP_C4N": 11.88
+     },
+     "177": {
+      "to_C4a": 26.14,
+      "to_NDP_C4N": 30.72
+     }
+    },
+    "peptide_length": 29,
+    "peptide_W1_indole_to_C4a": 51.19,
+    "peptide_W1_all_to_C4a": 48.48
+   }
+  },
+  "holo6": {
+   "overall_model0": {
+    "iptm": 0.94,
+    "ptm": 0.88,
+    "ranking_score": 0.97,
+    "has_clash": 0.0,
+    "fraction_disordered": 0.08
+   },
+   "pairs_model0": {
+    "ERFAD-FAD": {
+     "iptm": 0.98,
+     "pae_min": 0.93,
+     "pae_min_directed": [
+      0.98,
+      0.93
+     ]
+    },
+    "ERFAD-NDP": {
+     "iptm": 0.97,
+     "pae_min": 1.12,
+     "pae_min_directed": [
+      1.12,
+      1.15
+     ]
+    },
+    "FAD-NDP": {
+     "iptm": 0.82,
+     "pae_min": 1.32,
+     "pae_min_directed": [
+      1.32,
+      1.94
+     ]
+    },
+    "ERFAD-PEPTIDE": {
+     "iptm": 0.51,
+     "pae_min": 11.03,
+     "pae_min_directed": [
+      11.03,
+      13.1
+     ]
+    }
+   },
+   "geometry_ranges_models_0_4": {
+    "gate_I79_CD1_F398_CE1": [
+     3.93,
+     4.71
+    ],
+    "FAD_N5_to_NDP_C4N": [
+     4.82,
+     4.95
+    ],
+    "FAD_C4a_to_NDP_C4N": [
+     6.0,
+     6.14
+    ],
+    "E227_to_NDP_C4N": [
+     2.74,
+     2.96
+    ],
+    "peptide_W1_indole_to_C4a": [
+     31.13,
+     36.94
+    ]
+   },
+   "overall_iptm_range": [
+    0.93,
+    0.94
+   ],
+   "geometry_model0": {
+    "plddt_FAD_C4a": 98.17,
+    "FAD_C4a_xyz": [
+     -4.408,
+     -11.609,
+     -5.432
+    ],
+    "gate_I79_CD1_F398_CE1": 4.71,
+    "I79_to_C4a": 4.74,
+    "F398_to_C4a": 4.82,
+    "plddt_NDP_C4N": 92.88,
+    "FAD_N5_to_NDP_C4N": 4.95,
+    "FAD_C4a_to_NDP_C4N": 6.13,
+    "E227_to_NDP_C4N": 2.96,
+    "N223_to_NDP_C4N": 3.92,
+    "I336_to_NDP_C4N": 12.32,
+    "disulfide_C34_C175": 1.9,
+    "disulfide_C601_C615": 2.0,
+    "chamber_to_C4a": {
+     "79": 4.74,
+     "80": 5.05,
+     "99": 7.78,
+     "100": 7.08,
+     "223": 8.37,
+     "227": 8.2,
+     "260": 8.22,
+     "341": 8.94,
+     "400": 8.23,
+     "403": 12.62,
+     "398": 4.82
+    },
+    "ERFAD_gwas": {
+     "336": {
+      "to_C4a": 17.92,
+      "to_NDP_C4N": 12.32
+     },
+     "177": {
+      "to_C4a": 26.16,
+      "to_NDP_C4N": 30.69
+     }
+    },
+    "peptide_length": 6,
+    "peptide_W1_indole_to_C4a": 36.94,
+    "peptide_W1_all_to_C4a": 32.73
+   }
+  },
+  "nondp": {
+   "overall_model0": {
+    "iptm": 0.91,
+    "ptm": 0.84,
+    "ranking_score": 0.95,
+    "has_clash": 0.0,
+    "fraction_disordered": 0.11
+   },
+   "pairs_model0": {
+    "ERFAD-FAD": {
+     "iptm": 0.98,
+     "pae_min": 0.88,
+     "pae_min_directed": [
+      0.88,
+      0.94
+     ]
+    },
+    "ERFAD-PEPTIDE": {
+     "iptm": 0.38,
+     "pae_min": 16.48,
+     "pae_min_directed": [
+      16.48,
+      17.94
+     ]
+    }
+   },
+   "geometry_ranges_models_0_4": {
+    "gate_I79_CD1_F398_CE1": [
+     4.3,
+     4.48
+    ],
+    "peptide_W1_indole_to_C4a": [
+     26.33,
+     37.52
+    ]
+   },
+   "overall_iptm_range": [
+    0.91,
+    0.92
+   ],
+   "geometry_model0": {
+    "plddt_FAD_C4a": 96.71,
+    "FAD_C4a_xyz": [
+     -5.397,
+     -9.57,
+     1.912
+    ],
+    "gate_I79_CD1_F398_CE1": 4.31,
+    "I79_to_C4a": 4.36,
+    "F398_to_C4a": 4.78,
+    "disulfide_C34_C175": 1.85,
+    "disulfide_C601_C615": 1.89,
+    "chamber_to_C4a": {
+     "79": 4.36,
+     "80": 5.02,
+     "99": 7.69,
+     "100": 7.08,
+     "223": 8.27,
+     "227": 8.13,
+     "260": 8.05,
+     "341": 9.92,
+     "400": 8.12,
+     "403": 12.6,
+     "398": 4.78
+    },
+    "ERFAD_gwas": {
+     "336": {
+      "to_C4a": 18.02
+     },
+     "177": {
+      "to_C4a": 26.15
+     }
+    },
+    "peptide_length": 6,
+    "peptide_W1_indole_to_C4a": 26.33,
+    "peptide_W1_all_to_C4a": 26.33
+   }
+  }
+ },
+ "conservation": {
+  "ERFAD": {
+   "n_records": 2000,
+   "length": 658,
+   "mean_identity_pct": 48.9,
+   "median_identity_pct": 44.1,
+   "catalytic_8": [
+    {
+     "residue": 79,
+     "identity_pct": 87.5,
+     "gap_pct": 22.0
+    },
+    {
+     "residue": 80,
+     "identity_pct": 96.5,
+     "gap_pct": 22.0
+    },
+    {
+     "residue": 99,
+     "identity_pct": 95.9,
+     "gap_pct": 22.0
+    },
+    {
+     "residue": 100,
+     "identity_pct": 95.4,
+     "gap_pct": 21.0
+    },
+    {
+     "residue": 223,
+     "identity_pct": 96.4,
+     "gap_pct": 20.0
+    },
+    {
+     "residue": 227,
+     "identity_pct": 98.4,
+     "gap_pct": 20.0
+    },
+    {
+     "residue": 260,
+     "identity_pct": 99.1,
+     "gap_pct": 24.0
+    },
+    {
+     "residue": 400,
+     "identity_pct": 87.9,
+     "gap_pct": 26.0
+    }
+   ],
+   "catalytic_8_mean_pct": 94.6,
+   "npb_patch_10": [
+    {
+     "residue": 242,
+     "identity_pct": 16.2,
+     "gap_pct": 21.0
+    },
+    {
+     "residue": 270,
+     "identity_pct": 94.9,
+     "gap_pct": 28.0
+    },
+    {
+     "residue": 278,
+     "identity_pct": 41.6,
+     "gap_pct": 28.0
+    },
+    {
+     "residue": 279,
+     "identity_pct": 71.4,
+     "gap_pct": 29.0
+    },
+    {
+     "residue": 280,
+     "identity_pct": 40.2,
+     "gap_pct": 29.0
+    },
+    {
+     "residue": 281,
+     "identity_pct": 6.7,
+     "gap_pct": 30.0
+    },
+    {
+     "residue": 298,
+     "identity_pct": 59.5,
+     "gap_pct": 38.0
+    },
+    {
+     "residue": 326,
+     "identity_pct": 55.0,
+     "gap_pct": 57.0
+    },
+    {
+     "residue": 327,
+     "identity_pct": 27.4,
+     "gap_pct": 49.0
+    },
+    {
+     "residue": 328,
+     "identity_pct": 13.5,
+     "gap_pct": 42.0
+    }
+   ],
+   "npb_patch_10_mean_pct": 42.6,
+   "relay_axis": [
+    {
+     "residue": 403,
+     "identity_pct": 99.9,
+     "gap_pct": 26.0
+    },
+    {
+     "residue": 98,
+     "identity_pct": 98.7,
+     "gap_pct": 22.0
+    },
+    {
+     "residue": 101,
+     "identity_pct": 96.2,
+     "gap_pct": 21.0
+    },
+    {
+     "residue": 102,
+     "identity_pct": 95.5,
+     "gap_pct": 21.0
+    },
+    {
+     "residue": 402,
+     "identity_pct": 93.2,
+     "gap_pct": 26.0
+    },
+    {
+     "residue": 404,
+     "identity_pct": 92.8,
+     "gap_pct": 26.0
+    },
+    {
+     "residue": 100,
+     "identity_pct": 95.4,
+     "gap_pct": 21.0
+    },
+    {
+     "residue": 400,
+     "identity_pct": 87.9,
+     "gap_pct": 26.0
+    }
+   ],
+   "interface_residues": [
+    {
+     "residue": 582,
+     "identity_pct": 61.8,
+     "gap_pct": 47.0
+    },
+    {
+     "residue": 583,
+     "identity_pct": 46.8,
+     "gap_pct": 47.0
+    },
+    {
+     "residue": 556,
+     "identity_pct": 51.9,
+     "gap_pct": 59.0
+    },
+    {
+     "residue": 353,
+     "identity_pct": 53.5,
+     "gap_pct": 31.0
+    },
+    {
+     "residue": 590,
+     "identity_pct": 20.3,
+     "gap_pct": 68.0
+    },
+    {
+     "residue": 610,
+     "identity_pct": 47.4,
+     "gap_pct": 77.0
+    },
+    {
+     "residue": 547,
+     "identity_pct": 18.3,
+     "gap_pct": 72.0
+    },
+    {
+     "residue": 622,
+     "identity_pct": 19.9,
+     "gap_pct": 81.0
+    }
+   ],
+   "conserved_neighbour_counts": {
+    "403": 19,
+    "98": 14,
+    "101": 13,
+    "102": 15,
+    "402": 14,
+    "404": 13,
+    "399": 19,
+    "40": 22
+   },
+   "top_conserved_hotspots": [
+    {
+     "residue": 40,
+     "identity_pct": 97.1,
+     "conserved_neighbours": 22
+    },
+    {
+     "residue": 403,
+     "identity_pct": 99.9,
+     "conserved_neighbours": 19
+    },
+    {
+     "residue": 399,
+     "identity_pct": 85.3,
+     "conserved_neighbours": 19
+    },
+    {
+     "residue": 100,
+     "identity_pct": 95.4,
+     "conserved_neighbours": 19
+    },
+    {
+     "residue": 400,
+     "identity_pct": 87.9,
+     "conserved_neighbours": 17
+    },
+    {
+     "residue": 39,
+     "identity_pct": 99.9,
+     "conserved_neighbours": 17
+    },
+    {
+     "residue": 398,
+     "identity_pct": 94.1,
+     "conserved_neighbours": 16
+    },
+    {
+     "residue": 223,
+     "identity_pct": 96.4,
+     "conserved_neighbours": 16
+    },
+    {
+     "residue": 79,
+     "identity_pct": 87.5,
+     "conserved_neighbours": 16
+    },
+    {
+     "residue": 44,
+     "identity_pct": 96.2,
+     "conserved_neighbours": 16
+    }
+   ]
+  },
+  "ERp90": {
+   "n_records": 2000,
+   "length": 798,
+   "mean_identity_pct": 47.9,
+   "median_identity_pct": 46.0,
+   "hotspot_cluster": [
+    {
+     "residue": 134,
+     "identity_pct": 96.0,
+     "gap_pct": 72.0
+    },
+    {
+     "residue": 173,
+     "identity_pct": 97.4,
+     "gap_pct": 71.0
+    },
+    {
+     "residue": 174,
+     "identity_pct": 97.2,
+     "gap_pct": 71.0
+    },
+    {
+     "residue": 177,
+     "identity_pct": 89.5,
+     "gap_pct": 71.0
+    },
+    {
+     "residue": 178,
+     "identity_pct": 96.9,
+     "gap_pct": 71.0
+    },
+    {
+     "residue": 180,
+     "identity_pct": 94.1,
+     "gap_pct": 71.0
+    },
+    {
+     "residue": 189,
+     "identity_pct": 98.8,
+     "gap_pct": 71.0
+    }
+   ],
+   "gwas_variants": [
+    {
+     "residue": 180,
+     "identity_pct": 94.1,
+     "gap_pct": 71.0
+    },
+    {
+     "residue": 186,
+     "identity_pct": 17.6,
+     "gap_pct": 72.0
+    },
+    {
+     "residue": 564,
+     "identity_pct": 49.2,
+     "gap_pct": 73.0
+    }
+   ],
+   "salt_bridge_partners": [
+    {
+     "residue": 373,
+     "identity_pct": 91.4,
+     "gap_pct": 69.0
+    },
+    {
+     "residue": 753,
+     "identity_pct": 69.4,
+     "gap_pct": 76.0
+    },
+    {
+     "residue": 96,
+     "identity_pct": 68.3,
+     "gap_pct": 74.0
+    },
+    {
+     "residue": 740,
+     "identity_pct": 50.8,
+     "gap_pct": 75.0
+    },
+    {
+     "residue": 738,
+     "identity_pct": 30.3,
+     "gap_pct": 75.0
+    },
+    {
+     "residue": 454,
+     "identity_pct": 32.6,
+     "gap_pct": 13.0
+    }
+   ],
+   "conserved_neighbour_counts": {
+    "134": 8,
+    "173": 10,
+    "174": 11,
+    "177": 14,
+    "178": 11,
+    "180": 10,
+    "189": 8,
+    "636": 11,
+    "130": 11
+   },
+   "top_conserved_hotspots": [
+    {
+     "residue": 177,
+     "identity_pct": 89.5,
+     "conserved_neighbours": 14
+    },
+    {
+     "residue": 636,
+     "identity_pct": 98.2,
+     "conserved_neighbours": 11
+    },
+    {
+     "residue": 178,
+     "identity_pct": 96.9,
+     "conserved_neighbours": 11
+    },
+    {
+     "residue": 174,
+     "identity_pct": 97.2,
+     "conserved_neighbours": 11
+    },
+    {
+     "residue": 130,
+     "identity_pct": 95.3,
+     "conserved_neighbours": 11
+    },
+    {
+     "residue": 126,
+     "identity_pct": 81.0,
+     "conserved_neighbours": 11
+    },
+    {
+     "residue": 618,
+     "identity_pct": 93.2,
+     "conserved_neighbours": 10
+    },
+    {
+     "residue": 180,
+     "identity_pct": 94.1,
+     "conserved_neighbours": 10
+    },
+    {
+     "residue": 173,
+     "identity_pct": 97.4,
+     "conserved_neighbours": 10
+    },
+    {
+     "residue": 665,
+     "identity_pct": 93.4,
+     "conserved_neighbours": 9
+    }
+   ]
+  }
+ },
+ "interface": {
+  "cutoff_A": 4.5,
+  "n_ERFAD_residues": 86,
+  "n_ERp90_residues": 95,
+  "ERp90_closest_to_C4a": {
+   "residue": "ASP454",
+   "atom": "OD2",
+   "distance": 25.38
+  },
+  "ERp90_gwas": {
+   "180": {
+    "to_C4a": 49.46,
+    "nearest_ERFAD_residue": "PHE547",
+    "nearest_ERFAD_distance": 18.75,
+    "conservation_pct": 94.1
+   },
+   "186": {
+    "to_C4a": 56.22,
+    "nearest_ERFAD_residue": "PHE547",
+    "nearest_ERFAD_distance": 27.9,
+    "conservation_pct": 17.6
+   },
+   "564": {
+    "to_C4a": 79.18,
+    "nearest_ERFAD_residue": "MET622",
+    "nearest_ERFAD_distance": 34.3,
+    "conservation_pct": 49.2
+   }
+  },
+  "salt_bridges_le4A": [
+   {
+    "ERFAD": "ARG556",
+    "ERp90": "ASP753",
+    "atom_pair": "NH2-OD2",
+    "distance": 2.48,
+    "ERFAD_conservation_pct": 51.9,
+    "ERp90_conservation_pct": 69.4
+   },
+   {
+    "ERFAD": "ARG582",
+    "ERp90": "ASP373",
+    "atom_pair": "NH2-OD1",
+    "distance": 2.52,
+    "ERFAD_conservation_pct": 61.8,
+    "ERp90_conservation_pct": 91.4
+   },
+   {
+    "ERFAD": "ASP590",
+    "ERp90": "LYS740",
+    "atom_pair": "OD2-NZ",
+    "distance": 2.54,
+    "ERFAD_conservation_pct": 20.3,
+    "ERp90_conservation_pct": 50.8
+   },
+   {
+    "ERFAD": "LYS610",
+    "ERp90": "GLU738",
+    "atom_pair": "NZ-OE1",
+    "distance": 2.64,
+    "ERFAD_conservation_pct": 47.4,
+    "ERp90_conservation_pct": 30.3
+   },
+   {
+    "ERFAD": "ARG501",
+    "ERp90": "GLU207",
+    "atom_pair": "NH2-OE2",
+    "distance": 2.79,
+    "ERFAD_conservation_pct": 13.9,
+    "ERp90_conservation_pct": 19.2
+   },
+   {
+    "ERFAD": "HIS634",
+    "ERp90": "ASP383",
+    "atom_pair": "NE2-OD1",
+    "distance": 3.09,
+    "ERFAD_conservation_pct": 72.4,
+    "ERp90_conservation_pct": 54.1
+   },
+   {
+    "ERFAD": "ARG583",
+    "ERp90": "ASP373",
+    "atom_pair": "NH2-OD1",
+    "distance": 3.43,
+    "ERFAD_conservation_pct": 46.8,
+    "ERp90_conservation_pct": 91.4
+   },
+   {
+    "ERFAD": "ARG353",
+    "ERp90": "GLU96",
+    "atom_pair": "NH2-OE2",
+    "distance": 3.58,
+    "ERFAD_conservation_pct": 53.5,
+    "ERp90_conservation_pct": 68.3
+   },
+   {
+    "ERFAD": "HIS551",
+    "ERp90": "GLU199",
+    "atom_pair": "NE2-OE1",
+    "distance": 3.9,
+    "ERFAD_conservation_pct": 15.0,
+    "ERp90_conservation_pct": 27.5
+   }
+  ]
+ },
+ "apo_gate_I79_CD1_F398_CE1": 5.59,
+ "pocket_scan_holo6": {
+  "parameters": {
+   "grid_step_A": 0.25,
+   "clearance_min_A": 1.65,
+   "cluster_radius_A": 2.0,
+   "wall_cutoff_A": 4.5,
+   "charge_cutoff_A": 15.0,
+   "vdw_radii": {
+    "C": 1.7,
+    "N": 1.55,
+    "O": 1.52,
+    "S": 1.8,
+    "P": 1.8
+   },
+   "charge_scheme": "formal charges on ionisable atoms"
+  },
+  "cavities": [
+   {
+    "rank": 1,
+    "clearance_A": 2.0,
+    "dist_to_FAD_C4a_A": 7.79,
+    "center_offset_from_C4a": [
+     4.75,
+     -3.25,
+     5.25
+    ],
+    "n_grid_points": 143,
+    "wall_atoms": 11,
+    "carbon_wall_pct": 90.9,
+    "electrostatic_proxy_e_per_A": 0.23,
+    "wall_residues": [
+     "LEU184",
+     "TRP341",
+     "THR384",
+     "FAD",
+     "NDP"
+    ]
+   },
+   {
+    "rank": 2,
+    "clearance_A": 1.98,
+    "dist_to_FAD_C4a_A": 8.57,
+    "center_offset_from_C4a": [
+     4.5,
+     -0.75,
+     7.25
+    ],
+    "n_grid_points": 219,
+    "wall_atoms": 8,
+    "carbon_wall_pct": 75.0,
+    "electrostatic_proxy_e_per_A": 0.292,
+    "wall_residues": [
+     "LEU184",
+     "TYR364",
+     "THR384",
+     "HIS387",
+     "NDP"
+    ]
+   },
+   {
+    "rank": 3,
+    "clearance_A": 1.94,
+    "dist_to_FAD_C4a_A": 9.97,
+    "center_offset_from_C4a": [
+     3.5,
+     -1.25,
+     9.25
+    ],
+    "n_grid_points": 34,
+    "wall_atoms": 10,
+    "carbon_wall_pct": 50.0,
+    "electrostatic_proxy_e_per_A": 0.4,
+    "wall_residues": [
+     "TYR255",
+     "LYS363",
+     "TYR364",
+     "TYR391",
+     "NDP"
+    ]
+   },
+   {
+    "rank": 4,
+    "clearance_A": 1.92,
+    "dist_to_FAD_C4a_A": 7.71,
+    "center_offset_from_C4a": [
+     5.75,
+     -3.75,
+     3.5
+    ],
+    "n_grid_points": 32,
+    "wall_atoms": 14,
+    "carbon_wall_pct": 78.6,
+    "electrostatic_proxy_e_per_A": 0.191,
+    "wall_residues": [
+     "PHE68",
+     "LEU184",
+     "THR384",
+     "FAD"
+    ]
+   },
+   {
+    "rank": 5,
+    "clearance_A": 1.87,
+    "dist_to_FAD_C4a_A": 9.39,
+    "center_offset_from_C4a": [
+     -8.5,
+     -4.0,
+     0.0
+    ],
+    "n_grid_points": 59,
+    "wall_atoms": 12,
+    "carbon_wall_pct": 66.7,
+    "electrostatic_proxy_e_per_A": 0.127,
+    "wall_residues": [
+     "LYS77",
+     "GLU227",
+     "ASN263",
+     "NDP"
+    ]
+   },
+   {
+    "rank": 6,
+    "clearance_A": 1.83,
+    "dist_to_FAD_C4a_A": 5.31,
+    "center_offset_from_C4a": [
+     -2.25,
+     4.25,
+     2.25
+    ],
+    "n_grid_points": 24,
+    "wall_atoms": 17,
+    "carbon_wall_pct": 76.5,
+    "electrostatic_proxy_e_per_A": 0.372,
+    "wall_residues": [
+     "ILE79",
+     "SER80",
+     "TRP99",
+     "VAL256",
+     "ARG260",
+     "PHE398",
+     "HIS400",
+     "FAD"
+    ]
+   },
+   {
+    "rank": 7,
+    "clearance_A": 1.7,
+    "dist_to_FAD_C4a_A": 6.66,
+    "center_offset_from_C4a": [
+     3.75,
+     0.0,
+     5.5
+    ],
+    "n_grid_points": 10,
+    "wall_atoms": 13,
+    "carbon_wall_pct": 69.2,
+    "electrostatic_proxy_e_per_A": 0.234,
+    "wall_residues": [
+     "THR384",
+     "GLY397",
+     "PHE398",
+     "FAD",
+     "NDP"
+    ]
+   },
+   {
+    "rank": 8,
+    "clearance_A": 1.68,
+    "dist_to_FAD_C4a_A": 8.3,
+    "center_offset_from_C4a": [
+     7.25,
+     -3.75,
+     1.5
+    ],
+    "n_grid_points": 1,
+    "wall_atoms": 16,
+    "carbon_wall_pct": 56.2,
+    "electrostatic_proxy_e_per_A": 0.099,
+    "wall_residues": [
+     "PHE68",
+     "GLY183",
+     "LEU184",
+     "FAD"
+    ]
+   }
+  ],
+  "catalytic_chamber_rank": 6,
+  "escape_rays": {
+   "from_FAD_C4a": {
+    "escaped": 0,
+    "n_dirs": 200,
+    "median_free_reach_A": 0.0,
+    "max_free_reach_A": 0.0
+   },
+   "from_catalytic_cavity_center": {
+    "escaped": 0,
+    "n_dirs": 200,
+    "median_free_reach_A": 0.75,
+    "max_free_reach_A": 2.5
+   }
+  }
+ }
+}
