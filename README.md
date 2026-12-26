@@ -1,6 +1,6 @@
 # ERFAD–6BT holo audit — AlphaFold 3 modelling of the ERFAD–ERp90–FAD–NADPH complex at Claude Conjecture #292
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXXXX)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25646247.svg)](https://doi.org/10.5281/zenodo.25646247)
 [![License: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![License: CC BY 4.0](https://img.shields.io/badge/data%20%26%20manuscript-CC%20BY%204.0-lightgrey.svg)](LICENSE-DATA)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-green.svg)](requirements.txt)
@@ -13,7 +13,9 @@ An open-science, reproducible computational audit of **Claude Conjecture #292** 
 for its role in protein degradation, may also brominate tryptophan"* — built on four **AlphaFold Server** jobs of the
 assembled **ERFAD (`FOXRED2`, Q8IWF2) + ERp90 (`TXNDC16`, Q9P2K2) + FAD + NADPH** holo complex.
 
-**Author:** Gilboda (@gilboda1), Ph.D. · **Version 1.3 · 2026-12-26** · **업데이트: 2026-12-26 12:22 KST** · **Status:** computational preprint (not peer reviewed; no wet-lab data)
+**Author:** Gilboda (@gilboda1), Ph.D. · **Version 1.3 · 2026-12-26** · **업데이트: 2026-12-26 12:38 KST** · **Status:** computational preprint (not peer reviewed; no wet-lab data)
+
+**DOI (v1.3):** [`10.5281/zenodo.25646247`](https://doi.org/10.5281/zenodo.25646247) · **Concept DOI (all versions):** [`10.5281/zenodo.25646246`](https://doi.org/10.5281/zenodo.25646246) · **Zenodo record:** <https://zenodo.org/records/25646247>
 
 > **v1.2 correction (업데이트: 2026-12-26 11:50 KST).** v1.1 described the hyper-conserved ERFAD **Arg403** as the head of a surface-to-flavin "relay axis". A v1.2 3D re-analysis shows that Arg403 is a **fully buried core residue (SASA 0.0 Å²)** forming a **buried polar loop staple** (five short polar contacts — candidate H-bonds: Leu95 O 2.57, Asp98 O 2.86, Ser101 O 2.81, Tyr404 OH 2.83, His400 O 3.48 Å borderline; no hydrogens in AF3 coordinates, so donor–H–acceptor angles are unverified), **not a salt bridge** (Arg403 NH1–Asp98 backbone O 2.86 Å; OD1 4.27 Å, OD2 5.07 Å; Asp98 OD2–Ser101 OG 2.44 Å) and **not a relay** (the proposed chain is broken at three sites: Tyr404–Asn100 8.62 Å; Asn100–His400 side chain 7.13 Å; His400–FAD-C4a 8.22 Å; Phe402–Tyr404 not π-stacking, centroid 9.90 Å, 59.7°). All v1.0/v1.1 numbers unrelated to this interpretation (confidence, gate, interface, pocket scan, escape-ray fix, NADPH gate null result) are unchanged. See MANUSCRIPT.md §3.5 and §4.4, and `results/summary_tables.md` Tables 7–9 (Tables 6–8 of the Korean edition).
 
@@ -199,7 +201,7 @@ Glide, etc.) and no MD was run — consistent with the AlphaFold Server Output T
 
 | | **Rodrigues (2026-12-23)** — *Structural, evolutionary and secretome audit* | **This repository (2026-12-26)** |
 | --- | --- | --- |
-| Identifier | Zenodo [`10.5281/zenodo.25575661`](https://doi.org/10.5281/zenodo.25575661) · [github.com/birnayt/erfad-structural-audit](https://github.com/birnayt/erfad-structural-audit) | this repository (Zenodo DOI on release) |
+| Identifier | Zenodo [`10.5281/zenodo.25575661`](https://doi.org/10.5281/zenodo.25575661) · [github.com/birnayt/erfad-structural-audit](https://github.com/birnayt/erfad-structural-audit) | Zenodo [`10.5281/zenodo.25646247`](https://doi.org/10.5281/zenodo.25646247) (v1.3) · [github.com/jacobach5025-blip/erfad-6bt-holo-audit](https://github.com/jacobach5025-blip/erfad-6bt-holo-audit) |
 | Structures | AlphaFold DB v6 **monomers** (ERFAD, ERp90, DarH) + PDB crystals; Foldseek AFDB50/PDB100 | **AlphaFold Server co-folding** of the **holo complex** ERFAD + ERp90 + FAD + NADPH (+ NPB peptide), two runs + no-NADPH control |
 | Active site | Foldseek conservation of 14 chamber residues; 155 Å³ chamber; rigid L-Trp fit; `Ile336Met`, `Val177Ile`, disulfides | **NADPH-bound holo geometry** (FAD(N5)–NADPH 4.91 Å, Glu227–C4N 2.71 Å), **narrowed gate** (Ile79–Phe398 5.59 → 4.06 Å), **no straight-line exit** (0/200 escape rays from the chamber centre and from FAD-C4a with FAD excluded), carbon-wall / Coulomb ranking of 8 cavities |
 | ERp90 | Not complexed; Domain-1 discussion of Ala180/Thr186 | **ERFAD–ERp90 interface in one coordinate frame** (86 ↔ 95 residues), **ERp90 is 25.38 Å from FAD-C4a**, **six interfacial salt bridges** (anchor Asp373–Arg582/Arg583), **Ala180 hotspot cluster**, CXXC absence verified |
@@ -222,9 +224,11 @@ the FAD pocket, and the burial of `Ile336`/`Val177`.
   month        = dec,
   publisher    = {Zenodo},
   version      = {1.3},
-  doi          = {10.5281/zenodo.XXXXXXXXX}
+  doi          = {10.5281/zenodo.25646247}
 }
 ```
+
+Version DOI (v1.3): [`10.5281/zenodo.25646247`](https://doi.org/10.5281/zenodo.25646247) · Concept DOI (all versions): [`10.5281/zenodo.25646246`](https://doi.org/10.5281/zenodo.25646246) · Zenodo record: <https://zenodo.org/records/25646247>
 
 See [`CITATION.cff`](CITATION.cff) for the machine-readable record.
 
@@ -242,7 +246,7 @@ See [`CITATION.cff`](CITATION.cff) for the machine-readable record.
 
 > 본 저장소는 Anthropic **Claude Conjecture #292**("인간 ERFAD는 단백질 분해 관여 플라보단백질이지만 트립토판을 브롬화할 수도 있다")를
 > 위해 **AlphaFold Server**로 ERFAD(`FOXRED2`)·ERp90(`TXNDC16`)·FAD·NADPH **holo 복합체**를 4회 모델링하고, 그 원시 출력에서
-> 모든 수치를 단일 스크립트로 재계산한 **오픈사이언스 패키지**입니다(2026-12-26, v1.3, Gilboda @gilboda1, 약학박사 · **업데이트: 2026-12-26 12:22 KST**).
+> 모든 수치를 단일 스크립트로 재계산한 **오픈사이언스 패키지**입니다(2026-12-26, v1.3, Gilboda @gilboda1, 약학박사 · **업데이트: 2026-12-26 12:38 KST**).
 > **v1.2 정정:** v1.1의 "ARG403 릴레이 축" 해석을 **매몰형 극성 루프 스테이플**로 바로잡았습니다(Arg403 SASA 0.0 Å², FAD-C4a 12.74 Å, 후보 H-bond 5개, 염교 불성립, 릴레이 경로 3곳 단절).
 > **v1.3 추가:** ERO1A `rs145600547`(14:52,648,633–52,648,636)은 TXNDC16 `rs117463339` p.Ala180Gly(14:52,514,946)와 **133,687 bp(133.7 kb)** 떨어져 있고, 1000G Phase 3 LD는 유럽인 **D′ 0.960 · r² 0.721**(ALL 0.915 · 0.480)로 강하지만 동아시아인 **D′ 0.741 · r² 0.098**로 거의 독립입니다 — Sekula 2020의 ERO1A H₂O₂ 가설은 유럽 코호트에서 **TXNDC16 Ala180Gly의 LD 그림자**일 가능성이 가장 크며(조건부 회귀 필요), EAS 코호트에서 두 신호를 분리 검증할 수 있습니다. Arg403 분석 코드·검산 데이터 동봉, `inputs/04`에 `modelSeeds: [2058680146]` 명시, `inputs/05_af3_erp90_a180g.json`(ERp90 Ala180→Gly, seed 1356536054) 신규 추가.
 
