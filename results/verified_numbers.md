@@ -87,5 +87,8 @@ Top conserved hotspots (residue identity ≥ 80 %; conserved Cα neighbours with
 | 8 | 1.68 | 8.30 | 1 | 56.2 | +0.099 | PHE68, GLY183, LEU184, FAD |
 
 Catalytic chamber = rank 6 (cavity closest to FAD-C4a).
-- Straight-line escape rays from_FAD_C4a: **0 / 200** directions escape; median free reach 0.00 Å (max 0.00 Å)
-- Straight-line escape rays from_catalytic_cavity_center: **0 / 200** directions escape; median free reach 0.75 Å (max 2.50 Å)
+- Straight-line escape rays from_FAD_C4a: **0 / 200** directions escape; median free reach 2.25 Å (max 11.25 Å); origin clearance 2.03 Å; excluded atoms: FAD ligand atoms
+- Straight-line escape rays from_catalytic_cavity_center: **0 / 200** directions escape; median free reach 0.75 Å (max 2.50 Å); origin clearance 1.83 Å; excluded atoms: none (origin in free space)
+- Straight-line escape rays from_FAD_C4a_self_collision_INVALID_v1.0: **0 / 200** directions escape; median free reach 0.00 Å (max 0.00 Å); origin clearance -1.70 Å; excluded atoms: none (INVALID: origin atom in collision set)
+
+**v1.1 note.** In v1.0 the from_FAD_C4a ray test kept the FAD ligand in the collision set, so the origin atom collided with itself at s = 0 (clearance -1.70 Å < 1.2 Å) and the 0/200 result was a self-collision artefact (kept above only as `from_FAD_C4a_self_collision_INVALID_v1.0`). In v1.1 the FAD ligand atoms are excluded for the FAD-C4a origin; the valid `from_catalytic_cavity_center` test (origin in free space, clearance 1.83 Å) is unchanged. Because the scan is a static holo structure, a blocked straight ray only means that no straight-line path exists; curved tunnels and dynamics (gate opening) are not excluded.

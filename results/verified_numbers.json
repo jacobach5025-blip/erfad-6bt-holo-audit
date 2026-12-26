@@ -992,7 +992,9 @@
     "S": 1.8,
     "P": 1.8
    },
-   "charge_scheme": "formal charges on ionisable atoms"
+   "charge_scheme": "formal charges on ionisable atoms",
+   "escape_ray_clearance_criterion_A": 1.2,
+   "escape_ray_version": "v1.1 (FAD ligand excluded for the FAD-C4a origin)"
   },
   "cavities": [
    {
@@ -1169,14 +1171,26 @@
    "from_FAD_C4a": {
     "escaped": 0,
     "n_dirs": 200,
-    "median_free_reach_A": 0.0,
-    "max_free_reach_A": 0.0
+    "origin_clearance_A": 2.03,
+    "excluded_atoms": "FAD ligand atoms",
+    "median_free_reach_A": 2.25,
+    "max_free_reach_A": 11.25
    },
    "from_catalytic_cavity_center": {
     "escaped": 0,
     "n_dirs": 200,
+    "origin_clearance_A": 1.83,
+    "excluded_atoms": "none (origin in free space)",
     "median_free_reach_A": 0.75,
     "max_free_reach_A": 2.5
+   },
+   "from_FAD_C4a_self_collision_INVALID_v1.0": {
+    "escaped": 0,
+    "n_dirs": 200,
+    "origin_clearance_A": -1.7,
+    "excluded_atoms": "none (INVALID: origin atom in collision set)",
+    "median_free_reach_A": 0.0,
+    "max_free_reach_A": 0.0
    }
   }
  }
