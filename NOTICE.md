@@ -1,0 +1,58 @@
+# NOTICE — AlphaFold Server Output Terms of Use compliance and attribution
+
+## 1. AlphaFold Server Output Terms of Use (clause 4 notice)
+
+**This information is subject to AlphaFold Server Output Terms of Use found at
+[alphafoldserver.com/output-terms](https://alphafoldserver.com/output-terms).**
+
+This repository contains **derived information** (distances, residue contacts, conservation values, cavity and ray
+statistics, figures) computed from structure predictions produced by **AlphaFold Server** (Google DeepMind /
+Isomorphic Labs). The full text of the AlphaFold Server Output Terms of Use is reproduced verbatim in
+[`terms_of_use.md`](terms_of_use.md).
+
+### Statement of modifications
+
+No modification was made to the AlphaFold Server output coordinates themselves, and the raw output files (mmCIF, A3M,
+templates, ZIP archives) are **not redistributed** in this repository. What we computed from the Output:
+
+- pairwise atom/residue distances, residue-contact lists, salt-bridge geometry;
+- per-position sequence identity from the provider-supplied unpaired MSA (first 2,000 records);
+- a van der Waals clearance grid (cavity search) and straight-line (ray-cast) clearance checks;
+- summaries, tables and figures derived from the above.
+
+### Use restrictions acknowledged
+
+In accordance with the Use restrictions of the Terms, the Output and Derivatives analysed here were **not** used or
+shared:
+
+1. on behalf of a commercial organisation or in connection with commercial activities (this is a non-commercial,
+   open-source scientific release);
+2. in connection with any **automated system that predicts the binding or interaction of a protein with ligands or
+   peptides** — in particular, **no Glide, AutoDock or similar docking software was used** (our geometric clearance
+   grid and ray casts are not a binding/interaction predictor and do no docking);
+3. to train machine-learning models or related technology for biomolecular structure prediction;
+4. without this conspicuous notice (this file);
+5. to misinform, misrepresent or mislead — the models are predictions provided strictly as-is and without warranty;
+6. for dangerous, illegal or malicious activities.
+
+AlphaFold Server, Output and Derivatives are for theoretical modelling only; they are not intended, validated, or
+approved for clinical use. Nothing in this repository is medical advice.
+
+## 2. Attribution
+
+- **AlphaFold Server** — Google DeepMind and Isomorphic Labs (<https://alphafoldserver.com>).
+- **AlphaFold 3** — Abramson J, Adler J, Dunger J, et al. *Nature* 630:493–500 (2024), doi:10.1038/s41586-024-07487-w.
+- **UniProt** entries `Q8IWF2` (FOXRED2 / ERFAD) and `Q9P2K2` (TXNDC16 / ERp90).
+- **Prior structural audit** — Lucas Farias Rodrigues, *Independent 3D structural, evolutionary, and secretome audit of
+  human ERFAD (FOXRED2) and ERp90 (TXNDC16) as a candidate tryptophan 6-brominase*, Zenodo
+  [`10.5281/zenodo.25575661`](https://doi.org/10.5281/zenodo.25575661) (23 Dec 2026),
+  <https://github.com/birnayt/erfad-structural-audit>. This work builds on and differs from that audit as described in
+  the README ("Prior work and how this differs") and in the manuscript.
+- **Conjecture** — Claude Conjectures #292 (Version 1, 17 Dec 2026), <https://conjectures.claude.com/genome-gazing/292>.
+
+## 3. Licences
+
+- Code (`scripts/`): MIT Licence — [`LICENSE`](LICENSE).
+- Manuscript, derived results, tables and figures: Creative Commons Attribution 4.0 International — [`LICENSE-DATA`](LICENSE-DATA).
+- The AlphaFold Server Output remains subject to the AlphaFold Server Output Terms of Use; nothing in this
+  repository's licences grants rights beyond those Terms.
