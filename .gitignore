@@ -1,0 +1,22 @@
+# --- AlphaFold Server raw outputs (do NOT redistribute; regenerate from inputs/ on alphafoldserver.com)
+*.zip
+*.cif
+*.mmcif
+*.a3m
+*.pdb
+*_full_data_*.json
+*_summary_confidences_*.json
+*_job_request.json
+templates/
+msas/
+
+# --- Python / OS
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+# --- temporary
+*.tmp
+~$*
