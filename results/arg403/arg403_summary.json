@@ -1,0 +1,77 @@
+{
+ "mapping": {
+  "Q8IWF2_length": 684,
+  "signal_peptide": "1-26",
+  "mature_chain": "27-684 (658 aa)",
+  "AF3_CIF_mature_residue_for_Arg403": 377,
+  "AlphaFoldDB_pdb_residue_for_Arg403": 403,
+  "DarH_equivalent": "A0A166ZN72 Arg347 (CA 0.88 A from ERFAD Arg403 CA)",
+  "OroF_equivalent": "YHI42577.1 Arg386 (IHGFRY motif); Asp98->Asp93 (RHDWNS motif)"
+ },
+ "SASA_A2": {
+  "J1_Arg403": 0.0,
+  "J2_Arg403": 0.0,
+  "Apo_Arg403": 0.0,
+  "DarH_Arg347": 0.0
+ },
+ "key_distances_J1_J2_Apo": {
+  "J1": {
+   "Arg403_NH1-Asp98_O": 2.86,
+   "Arg403_NH1-Asp98_OD1": 4.27,
+   "Arg403_NH2-Asp98_OD2": 6.22,
+   "Arg403_NH2-Leu95_O": 2.57,
+   "Arg403_NH1-Ser101_O": 2.81,
+   "Arg403_NH2-Tyr404_OH": 2.83,
+   "Arg403_NE-His400_O": 3.48,
+   "Arg403_NH2-Gln448_NE2": 4.11,
+   "Asp98_OD2-Ser101_OG": 2.44,
+   "Tyr404_OH-Ser444_OG": 2.56,
+   "98-FAD_C4a(C4X)": 12.06,
+   "100-FAD_C4a(C4X)": 7.03,
+   "101-FAD_C4a(C4X)": 11.34,
+   "102-FAD_C4a(C4X)": 11.98,
+   "400-FAD_C4a(C4X)": 8.22,
+   "402-FAD_C4a(C4X)": 8.36,
+   "403-FAD_C4a(C4X)": 12.74,
+   "404-FAD_C4a(C4X)": 15.01,
+   "His400-FADmin": 4.95,
+   "Arg403-FADmin": 8.97,
+   "Arg403-ERp90min": 12.49
+  },
+  "J2": {
+   "Arg403_NH1-Asp98_O": 2.9,
+   "Arg403_NH1-Asp98_OD1": 4.27,
+   "Arg403_NH2-Asp98_OD2": 6.39,
+   "Arg403_NH2-Leu95_O": 2.7,
+   "Arg403_NH1-Ser101_O": 2.77,
+   "Arg403_NH2-Tyr404_OH": 2.84,
+   "Arg403_NE-His400_O": 3.52,
+   "Arg403_NH2-Gln448_NE2": 4.02,
+   "Asp98_OD2-Ser101_OG": 2.52,
+   "Tyr404_OH-Ser444_OG": 2.69,
+   "98-FAD_C4a(C4X)": 12.13,
+   "100-FAD_C4a(C4X)": 7.08,
+   "101-FAD_C4a(C4X)": 11.37,
+   "102-FAD_C4a(C4X)": 11.93,
+   "400-FAD_C4a(C4X)": 8.23,
+   "402-FAD_C4a(C4X)": 8.18,
+   "403-FAD_C4a(C4X)": 12.62,
+   "404-FAD_C4a(C4X)": 14.92,
+   "His400-FADmin": 4.94,
+   "Arg403-FADmin": 8.76,
+   "Arg403-ERp90min": 34.69
+  },
+  "Apo": {
+   "Arg403_NH1-Asp98_O": 2.86,
+   "Arg403_NH1-Asp98_OD1": 4.56,
+   "Arg403_NH2-Asp98_OD2": 6.72,
+   "Arg403_NH2-Leu95_O": 2.73,
+   "Arg403_NH1-Ser101_O": 2.79,
+   "Arg403_NH2-Tyr404_OH": 2.82,
+   "Arg403_NE-His400_O": 4.12,
+   "Arg403_NH2-Gln448_NE2": 6.01,
+   "Asp98_OD2-Ser101_OG": 2.56,
+   "Tyr404_OH-Ser444_OG": 2.57
+  }
+ }
+}
