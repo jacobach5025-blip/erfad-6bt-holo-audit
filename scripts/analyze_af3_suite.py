@@ -30,6 +30,19 @@ confidences JSON + unpaired A3M MSAs):
      clearance criterion), carbon-wall fraction and a formal-charge Coulomb
      proxy, plus straight-line escape-path ray casting (Fibonacci 200 dirs).
 
+Version history
+---------------
+v1.1 (2026-12-26) -- fix of the escape-ray self-collision bug: in v1.0 the
+ray test started from the FAD-C4a atom while the FAD ligand itself was still
+part of the collision set, so every direction was blocked at s = 0
+(clearance = -1.70 A) and the reported "0 / 200 from FAD-C4a" was an artefact
+of self-collision.  ray_escape() now takes an optional exclude_mask and the
+FAD-C4a origin is tested with the FAD ligand excluded from the collision set
+(origin clearance 2.03 A to the nearest non-FAD atom).  The v1.0 self-inclusive
+value is kept in the output only as a documented invalid artefact.  The valid
+from_catalytic_cavity_center result (start point in free space, clearance
+1.83 A) is unchanged.
+
 Numbering convention
 --------------------
 All residue numbers reported are UNIPROT FULL-LENGTH numbers
@@ -711,15 +724,29 @@ def pocket_scan(st, grid_step=0.25, clearance_min=1.65, cluster_radius=2.0,
     dirs = fib_dirs(200)
     steps = np.arange(0.0, 20.0001, 0.25)
 
-    def allowed(p):
-        return float(np.min(np.linalg.norm(xyz - p, axis=1) - rad))
+    def ray_escape(origin, exclude_mask=None, excluded_label="none"):
+        """Straight-line escape test from `origin` (Fibonacci 200 dirs).
 
-    def ray_escape(origin):
+        v1.1: `exclude_mask` (boolean over the pocket-scan atoms, True = ignore)
+        removes atoms from the collision set.  Without it a ray started exactly
+        on a ligand atom (FAD-C4a) collides with its own atom at s = 0
+        (clearance -1.70 A) and is wrongly reported as blocked in all 200
+        directions.  `origin_clearance_A` is the clearance of the start point
+        against the atoms that are actually tested, so a ray test is only
+        meaningful when it is >= 1.2 A (the per-sample escape criterion).
+        """
+        if exclude_mask is None:
+            exyz, erad = xyz, rad
+        else:
+            sel = ~np.asarray(exclude_mask, dtype=bool)
+            exyz, erad = xyz[sel], rad[sel]
+        start_clearance = float(np.min(np.linalg.norm(exyz - origin, axis=1) - erad))
         escapes, reach = 0, []
         for d in dirs:
             ok, last = True, 0.0
             for s in steps:
-                if allowed(origin + d * s) >= 1.2:
+                p = origin + d * s
+                if float(np.min(np.linalg.norm(exyz - p, axis=1) - erad)) >= 1.2:
                     last = s
                 else:
                     ok = False
@@ -727,19 +754,34 @@ def pocket_scan(st, grid_step=0.25, clearance_min=1.65, cluster_radius=2.0,
             escapes += int(ok)
             reach.append(last)
         return {"escaped": int(escapes), "n_dirs": 200,
+                "origin_clearance_A": round(start_clearance, 2),
+                "excluded_atoms": excluded_label,
                 "median_free_reach_A": round(float(np.median(reach)), 2),
                 "max_free_reach_A": round(float(np.max(reach)), 2)}
 
     # the "catalytic chamber" is the reported cavity closest to FAD-C4a
     chamber = min(cavities, key=lambda c: c["dist_to_FAD_C4a_A"]) if cavities else None
-    rays = {"from_FAD_C4a": ray_escape(c4x)}
+    fad_mask = comp == "FAD"            # FAD ligand atoms of the collision set
+    rays = {}
+    # v1.1: the FAD-C4a origin IS a FAD atom, so the FAD ligand itself is
+    # excluded from the collision set (nearest non-FAD atom: NDP N7N, 2.03 A).
+    rays["from_FAD_C4a"] = ray_escape(c4x, exclude_mask=fad_mask,
+                                       excluded_label="FAD ligand atoms")
     if chamber is not None:
         origin = c4x + np.array(chamber["center_offset_from_C4a"])
-        rays["from_catalytic_cavity_center"] = ray_escape(origin)
+        # start point is in free space (clearance 1.83 A): no exclusion needed
+        rays["from_catalytic_cavity_center"] = ray_escape(
+            origin, excluded_label="none (origin in free space)")
+    # v1.0 legacy value, kept only to document the self-collision artefact:
+    # the origin atom is in the collision set, clearance at s = 0 is -1.70 A.
+    rays["from_FAD_C4a_self_collision_INVALID_v1.0"] = ray_escape(
+        c4x, excluded_label="none (INVALID: origin atom in collision set)")
     return {"parameters": {"grid_step_A": grid_step, "clearance_min_A": clearance_min,
                            "cluster_radius_A": cluster_radius, "wall_cutoff_A": wall_cutoff,
                            "charge_cutoff_A": charge_cutoff,
-                           "vdw_radii": VDW, "charge_scheme": "formal charges on ionisable atoms"},
+                           "vdw_radii": VDW, "charge_scheme": "formal charges on ionisable atoms",
+                           "escape_ray_clearance_criterion_A": 1.2,
+                           "escape_ray_version": "v1.1 (FAD ligand excluded for the FAD-C4a origin)"},
             "cavities": cavities,
             "catalytic_chamber_rank": chamber["rank"] if chamber else None,
             "escape_rays": rays}
@@ -920,8 +962,18 @@ def md_report(rep):
         A("")
         A("Catalytic chamber = rank %s (cavity closest to FAD-C4a)." % ps.get("catalytic_chamber_rank"))
         for k, v in ps["escape_rays"].items():
-            A("- Straight-line escape rays %s: **%d / %d** directions escape; median free reach %.2f Å (max %.2f Å)" % (
-                k, v["escaped"], v["n_dirs"], v["median_free_reach_A"], v["max_free_reach_A"]))
+            A("- Straight-line escape rays %s: **%d / %d** directions escape; median free reach %.2f Å (max %.2f Å); "
+              "origin clearance %.2f Å; excluded atoms: %s" % (
+                k, v["escaped"], v["n_dirs"], v["median_free_reach_A"], v["max_free_reach_A"],
+                v.get("origin_clearance_A", float("nan")), v.get("excluded_atoms", "–")))
+        A("")
+        A("**v1.1 note.** In v1.0 the from_FAD_C4a ray test kept the FAD ligand in the collision set, so the "
+          "origin atom collided with itself at s = 0 (clearance -1.70 Å < 1.2 Å) and the 0/200 result was a "
+          "self-collision artefact (kept above only as `from_FAD_C4a_self_collision_INVALID_v1.0`). "
+          "In v1.1 the FAD ligand atoms are excluded for the FAD-C4a origin; the valid "
+          "`from_catalytic_cavity_center` test (origin in free space, clearance 1.83 Å) is unchanged. "
+          "Because the scan is a static holo structure, a blocked straight ray only means that no straight-line "
+          "path exists; curved tunnels and dynamics (gate opening) are not excluded.")
         A("")
     return "\n".join(L)
 
