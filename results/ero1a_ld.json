@@ -1,0 +1,312 @@
+{
+  "meta": {
+    "title": "#292 v1.3 — ERO1A rs145600547 vs TXNDC16 (ERp90) variant LD (Ensembl REST)",
+    "generated_at": "2026-12-26 12:10 KST",
+    "source": "Ensembl REST API — https://rest.ensembl.org",
+    "assembly": "GRCh38",
+    "ld_reference_panel": "1000GENOMES:phase_3",
+    "endpoints": [
+      "/variation/human/{rsid}",
+      "/vep/human/id/{rsid}",
+      "/ld/human/pairwise/{rs1}/{rs2}?population_name=1000GENOMES:phase_3:{POP}"
+    ],
+    "script": "scripts/check_ero1a_ld.py",
+    "populations_primary": [
+      "EUR",
+      "ALL",
+      "EAS"
+    ],
+    "populations_context": [
+      "AFR",
+      "AMR",
+      "SAS"
+    ],
+    "caveat": "LD estimates are from the 1000 Genomes Phase 3 reference panel (GRCh38). Strong LD in Europeans does not by itself prove that the ERO1A signal is non-causal: conditional regression on both variants in the GCKD/ARIC data is required to test for an independent ERO1A effect. EAS (r2 ~ 0.1) is the population in which the two variants can be separated."
+  },
+  "variants": {
+    "rs145600547": {
+      "role": "ERO1A intronic indel — urine 6-BT lead (Sekula 2020, GCKD) / serum (ARIC)",
+      "expected_gene": "ERO1A",
+      "name": "rs145600547",
+      "assembly_name": "GRCh38",
+      "chromosome": "14",
+      "start": 52648633,
+      "end": 52648636,
+      "location": "14:52648633-52648636",
+      "allele_string": "CTCT/CT",
+      "ancestral_allele": "CTCT",
+      "var_class": "indel",
+      "most_severe_consequence": "intron_variant",
+      "minor_allele": "CT",
+      "MAF": 0.0249215,
+      "source_url": "https://rest.ensembl.org/variation/human/rs145600547?content-type=application%2Fjson",
+      "vep": {
+        "most_severe_consequence": "intron_variant",
+        "assembly_name": "GRCh38",
+        "gene_symbol": "ERO1A",
+        "gene_id": "ENSG00000197930",
+        "transcript_id": "ENST00000395686",
+        "consequence_terms": [
+          "intron_variant"
+        ],
+        "amino_acids": null,
+        "protein_start": null,
+        "aa_change": null
+      },
+      "source_url_vep": "https://rest.ensembl.org/vep/human/id/rs145600547?content-type=application%2Fjson"
+    },
+    "rs117463339": {
+      "role": "TXNDC16 (ERp90) p.Ala180Gly — plasma 6-BT lead (Schlosser 2023, GCKD; Yin 2022, METSIM)",
+      "expected_gene": "TXNDC16",
+      "name": "rs117463339",
+      "assembly_name": "GRCh38",
+      "chromosome": "14",
+      "start": 52514946,
+      "end": 52514946,
+      "location": "14:52514946-52514946",
+      "allele_string": "G/C/T",
+      "ancestral_allele": "G",
+      "var_class": "SNP",
+      "most_severe_consequence": "missense_variant",
+      "minor_allele": null,
+      "MAF": null,
+      "source_url": "https://rest.ensembl.org/variation/human/rs117463339?content-type=application%2Fjson",
+      "vep": {
+        "most_severe_consequence": "missense_variant",
+        "assembly_name": "GRCh38",
+        "gene_symbol": "TXNDC16",
+        "gene_id": "ENSG00000087301",
+        "transcript_id": "ENST00000281741",
+        "consequence_terms": [
+          "missense_variant"
+        ],
+        "amino_acids": "A/G",
+        "protein_start": 180,
+        "aa_change": {
+          "ref": "A",
+          "alt": "G",
+          "protein_position": 180,
+          "hgvs_p": "p.Ala180Gly"
+        }
+      },
+      "source_url_vep": "https://rest.ensembl.org/vep/human/id/rs117463339?content-type=application%2Fjson"
+    },
+    "rs141268117": {
+      "role": "TXNDC16 (ERp90) p.Thr186Ser — METSIM 6-BT variant (Yin 2022)",
+      "expected_gene": "TXNDC16",
+      "name": "rs141268117",
+      "assembly_name": "GRCh38",
+      "chromosome": "14",
+      "start": 52514929,
+      "end": 52514929,
+      "location": "14:52514929-52514929",
+      "allele_string": "T/A/G",
+      "ancestral_allele": "T",
+      "var_class": "SNP",
+      "most_severe_consequence": "missense_variant",
+      "minor_allele": "G",
+      "MAF": 0.00117739,
+      "source_url": "https://rest.ensembl.org/variation/human/rs141268117?content-type=application%2Fjson",
+      "vep": {
+        "most_severe_consequence": "missense_variant",
+        "assembly_name": "GRCh38",
+        "gene_symbol": "TXNDC16",
+        "gene_id": "ENSG00000087301",
+        "transcript_id": "ENST00000281741",
+        "consequence_terms": [
+          "missense_variant"
+        ],
+        "amino_acids": "T/S",
+        "protein_start": 186,
+        "aa_change": {
+          "ref": "T",
+          "alt": "S",
+          "protein_position": 186,
+          "hgvs_p": "p.Thr186Ser"
+        }
+      },
+      "source_url_vep": "https://rest.ensembl.org/vep/human/id/rs141268117?content-type=application%2Fjson"
+    },
+    "rs61744423": {
+      "role": "TXNDC16 (ERp90) p.Asp564Gly — METSIM 6-BT variant (Yin 2022), second GCKD signal (Schlosser 2023)",
+      "expected_gene": "TXNDC16",
+      "name": "rs61744423",
+      "assembly_name": "GRCh38",
+      "chromosome": "14",
+      "start": 52457102,
+      "end": 52457102,
+      "location": "14:52457102-52457102",
+      "allele_string": "T/C",
+      "ancestral_allele": "T",
+      "var_class": "SNP",
+      "most_severe_consequence": "missense_variant",
+      "minor_allele": "C",
+      "MAF": 0.00902669,
+      "source_url": "https://rest.ensembl.org/variation/human/rs61744423?content-type=application%2Fjson",
+      "vep": {
+        "most_severe_consequence": "missense_variant",
+        "assembly_name": "GRCh38",
+        "gene_symbol": "TXNDC16",
+        "gene_id": "ENSG00000087301",
+        "transcript_id": "ENST00000281741",
+        "consequence_terms": [
+          "missense_variant"
+        ],
+        "amino_acids": "D/G",
+        "protein_start": 564,
+        "aa_change": {
+          "ref": "D",
+          "alt": "G",
+          "protein_position": 564,
+          "hgvs_p": "p.Asp564Gly"
+        }
+      },
+      "source_url_vep": "https://rest.ensembl.org/vep/human/id/rs61744423?content-type=application%2Fjson"
+    }
+  },
+  "distances_bp": {
+    "rs145600547_to_rs117463339": 133687,
+    "rs145600547_to_rs117463339_kb": 133.687,
+    "rs145600547_to_rs141268117": 133704,
+    "rs145600547_to_rs141268117_kb": 133.704,
+    "rs145600547_to_rs61744423": 191531,
+    "rs145600547_to_rs61744423_kb": 191.531
+  },
+  "ld": {
+    "rs145600547_vs_rs117463339": {
+      "EUR": {
+        "r2": 0.720858,
+        "d_prime": 0.959957,
+        "r2_3dp": 0.721,
+        "d_prime_3dp": 0.96,
+        "population_name": "1000GENOMES:phase_3:EUR",
+        "source_url": "https://rest.ensembl.org/ld/human/pairwise/rs145600547/rs117463339?content-type=application%2Fjson&population_name=1000GENOMES:phase_3:EUR"
+      },
+      "ALL": {
+        "r2": 0.479698,
+        "d_prime": 0.914856,
+        "r2_3dp": 0.48,
+        "d_prime_3dp": 0.915,
+        "population_name": "1000GENOMES:phase_3:ALL",
+        "source_url": "https://rest.ensembl.org/ld/human/pairwise/rs145600547/rs117463339?content-type=application%2Fjson&population_name=1000GENOMES:phase_3:ALL"
+      },
+      "EAS": {
+        "r2": 0.098069,
+        "d_prime": 0.741097,
+        "r2_3dp": 0.098,
+        "d_prime_3dp": 0.741,
+        "population_name": "1000GENOMES:phase_3:EAS",
+        "source_url": "https://rest.ensembl.org/ld/human/pairwise/rs145600547/rs117463339?content-type=application%2Fjson&population_name=1000GENOMES:phase_3:EAS"
+      },
+      "AFR": {
+        "r2": 0.678408,
+        "d_prime": 0.873951,
+        "r2_3dp": 0.678,
+        "d_prime_3dp": 0.874,
+        "population_name": "1000GENOMES:phase_3:AFR",
+        "source_url": "https://rest.ensembl.org/ld/human/pairwise/rs145600547/rs117463339?content-type=application%2Fjson&population_name=1000GENOMES:phase_3:AFR"
+      },
+      "AMR": {
+        "r2": 0.494905,
+        "d_prime": 0.999999,
+        "r2_3dp": 0.495,
+        "d_prime_3dp": 1.0,
+        "population_name": "1000GENOMES:phase_3:AMR",
+        "source_url": "https://rest.ensembl.org/ld/human/pairwise/rs145600547/rs117463339?content-type=application%2Fjson&population_name=1000GENOMES:phase_3:AMR"
+      },
+      "SAS": {
+        "r2": 0.44754,
+        "d_prime": 0.885274,
+        "r2_3dp": 0.448,
+        "d_prime_3dp": 0.885,
+        "population_name": "1000GENOMES:phase_3:SAS",
+        "source_url": "https://rest.ensembl.org/ld/human/pairwise/rs145600547/rs117463339?content-type=application%2Fjson&population_name=1000GENOMES:phase_3:SAS"
+      }
+    },
+    "rs145600547_vs_rs141268117": {
+      "EUR": {
+        "status": "no_ld_data (Ensembl returned an empty list — variant too rare/not polymorphic in this panel)",
+        "r2": null,
+        "d_prime": null
+      },
+      "ALL": {
+        "status": "no_ld_data (Ensembl returned an empty list — variant too rare/not polymorphic in this panel)",
+        "r2": null,
+        "d_prime": null
+      },
+      "EAS": {
+        "status": "no_ld_data (Ensembl returned an empty list — variant too rare/not polymorphic in this panel)",
+        "r2": null,
+        "d_prime": null
+      },
+      "AFR": {
+        "status": "no_ld_data (Ensembl returned an empty list — variant too rare/not polymorphic in this panel)",
+        "r2": null,
+        "d_prime": null
+      },
+      "AMR": {
+        "status": "no_ld_data (Ensembl returned an empty list — variant too rare/not polymorphic in this panel)",
+        "r2": null,
+        "d_prime": null
+      },
+      "SAS": {
+        "status": "no_ld_data (Ensembl returned an empty list — variant too rare/not polymorphic in this panel)",
+        "r2": null,
+        "d_prime": null
+      }
+    },
+    "rs145600547_vs_rs61744423": {
+      "EUR": {
+        "status": "no_ld_data (Ensembl returned an empty list — variant too rare/not polymorphic in this panel)",
+        "r2": null,
+        "d_prime": null
+      },
+      "ALL": {
+        "status": "no_ld_data (Ensembl returned an empty list — variant too rare/not polymorphic in this panel)",
+        "r2": null,
+        "d_prime": null
+      },
+      "EAS": {
+        "status": "no_ld_data (Ensembl returned an empty list — variant too rare/not polymorphic in this panel)",
+        "r2": null,
+        "d_prime": null
+      },
+      "AFR": {
+        "status": "no_ld_data (Ensembl returned an empty list — variant too rare/not polymorphic in this panel)",
+        "r2": null,
+        "d_prime": null
+      },
+      "AMR": {
+        "status": "no_ld_data (Ensembl returned an empty list — variant too rare/not polymorphic in this panel)",
+        "r2": null,
+        "d_prime": null
+      },
+      "SAS": {
+        "status": "no_ld_data (Ensembl returned an empty list — variant too rare/not polymorphic in this panel)",
+        "r2": null,
+        "d_prime": null
+      }
+    }
+  },
+  "errors": [],
+  "headline": {
+    "index_variant": "rs145600547",
+    "index_variant_location_GRCh38": "14:52648633-52648636",
+    "partner_variant": "rs117463339",
+    "partner_location_GRCh38": "14:52514946-52514946",
+    "distance_bp": 133687,
+    "distance_kb": 133.687,
+    "EUR": {
+      "r2": 0.721,
+      "D_prime": 0.96
+    },
+    "ALL": {
+      "r2": 0.48,
+      "D_prime": 0.915
+    },
+    "EAS": {
+      "r2": 0.098,
+      "D_prime": 0.741
+    }
+  }
+}

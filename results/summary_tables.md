@@ -1,11 +1,18 @@
-# Summary tables — ERFAD–6BT holo audit (v1.2, 2026-12-26 · 업데이트: 2026-12-26 11:50 KST)
+# Summary tables — ERFAD–6BT holo audit (v1.3, 2026-12-26 · 업데이트: 2026-12-26 12:22 KST)
 
 All residue numbers are **UniProt full-length** (ERFAD `Q8IWF2`, 684 aa; ERp90 `Q9P2K2`, 825 aa).
 Every value in Tables 1–6 is reproduced by `scripts/analyze_af3_suite.py`; see `results/verified_numbers.json` for the full record.
 Tables 7–9 (v1.2, Arg403) come from the separate Python/NumPy Arg403 3D anatomy analysis described in MANUSCRIPT.md §2.6
-(Shrake–Rupley SASA, contact/H-bond graph, DarH superposition, full 5,992-record MSA); `verified_numbers.json` is unchanged
+(Shrake–Rupley SASA, contact/H-bond graph, DarH superposition, full 5,992-record MSA; code shipped in `scripts/arg403/`,
+check data in `results/arg403/`); `verified_numbers.json` is unchanged
 from v1.1 (its key `relay_axis` keeps the v1.1 name and the MSA identity values, which remain valid).
+Table 10 (v1.3, ERO1A–TXNDC16 LD) comes from `scripts/check_ero1a_ld.py` → `results/ero1a_ld.json` (Ensembl REST, GRCh38, 1000 Genomes Phase 3).
 Model 0 is shown; ranges are over models 0–4.
+
+**v1.3 changes.** ERO1A `rs145600547` vs TXNDC16 `rs117463339` (p.Ala180Gly) and two rarer TXNDC16 variants: GRCh38
+coordinates, 1000 Genomes Phase 3 pairwise LD (EUR/ALL/EAS primary; AFR/AMR/SAS context) — Table 10. No v1.0–v1.2 value
+changed. `inputs/04_af3_arg403_mutants.json` now states `"modelSeeds": [2058680146]` in every job; new
+`inputs/05_af3_erp90_a180g.json` (ERp90 Ala180→Gly, mature index 152, `"modelSeeds": [1356536054]`) — both prepared, not run.
 
 **v1.2 changes.** Arg403 is re-interpreted from a "relay axis" (v1.1) to a **buried polar loop staple**: SASA 0.0 Å²; five
 H-bonds; no Arg403–Asp98 salt bridge; the proposed relay chain is broken at three sites; DarH/OroF/FMO comparison; full-MSA
@@ -24,6 +31,8 @@ FAD-C4a origin — corrected values in Table 6); NADPH gate-opening hypothesis d
 | J1′ full 5-chain, run 2 | as J1 (new seed) | 1672360623 | same | 0.75 (0.74–0.75) | 0.67 | 0.80 |
 | J2 holo 6-mer | `02_erfad_fad_ndp_npb6mer.json` | 2058680146 | ERFAD · NPB 6-mer `WYKPAA` · FAD · NADPH | 0.94 (0.93–0.94) | 0.88 | 0.97 |
 | J3 no-NADPH | `03_erfad_fad_npb6mer_nondp.json` | 60651066 | ERFAD · NPB 6-mer `WYKPAA` · FAD | 0.91 (0.91–0.92) | 0.84 | 0.95 |
+| J4 R403A/K/Q/E — **prepared, not run** | `04_af3_arg403_mutants.json` (4 jobs) | 2058680146 | ERFAD R403A/K/Q/E · NPB 6-mer `WYKPAA` · FAD · NADPH | — | — | — |
+| J5 ERp90 A180G — **prepared, not run** | `05_af3_erp90_a180g.json` (1 job) | 1356536054 | ERFAD · ERp90 A180G · NPB 25–53 · FAD · NADPH | — | — | — |
 
 ## Table 2. Chain-pair ipTM (PAE_min, Å) — model 0
 
@@ -228,3 +237,22 @@ Arg403 NH1–Asp98 O 2.83–2.91 Å; Asp98 OD2–Ser101 OG 2.41–2.53 Å; Arg40
   one methylene shorter (Asp98 O 3.25 Å, Tyr404 OH 3.31 Å at best); R403Q — natural human variant, polar but uncharged,
   charge-versus-H-bond control; R403E — buried negative charge (most destabilising control).
   AF3 job requests: `inputs/04_af3_arg403_mutants.json` (R403A/K/Q/E; prepared, not yet run).
+
+## Table 10. ERO1A rs145600547 vs TXNDC16 variants — GRCh38 coordinates and 1000 Genomes Phase 3 pairwise LD (v1.3)
+
+Source: Ensembl REST (`/variation/human/{rsid}`, `/vep/human/id/{rsid}`, `/ld/human/pairwise/rs145600547/{rsid}`), GRCh38,
+1000GENOMES:phase_3; queried 2026-12-26 KST; reproduced by `scripts/check_ero1a_ld.py` → `results/ero1a_ld.json`.
+
+| Variant | Gene / consequence | GRCh38 location | MAF (1000G) | Distance from rs145600547 (bp) | EUR D′ / r² | ALL D′ / r² | EAS D′ / r² |
+| --- | --- | --- | ---: | ---: | :---: | :---: | :---: |
+| **rs145600547** | ERO1A intron_variant (`ENSG00000197930`; indel CTCT/CT, minor allele CT) | 14:52,648,633–52,648,636 | 0.0249 | — | — | — | — |
+| **rs117463339** | TXNDC16 missense p.Ala180Gly (`ENSG00000087301`) | 14:52,514,946 | n/r | **133,687** | **0.960 / 0.721** | 0.915 / 0.480 | 0.741 / 0.098 |
+| rs141268117 | TXNDC16 missense p.Thr186Ser | 14:52,514,929 | 0.0012 | 133,704 | n/e | n/e | n/e |
+| rs61744423 | TXNDC16 missense p.Asp564Gly | 14:52,457,102 | 0.0090 | 191,531 | n/e | n/e | n/e |
+
+- Context populations, rs145600547 vs rs117463339: **AFR** D′ 0.874, r² 0.678 · **AMR** D′ 1.000, r² 0.495 · **SAS** D′ 0.885, r² 0.448.
+- n/e = no 1000G Phase 3 LD estimate returned by Ensembl (empty list; `null` in JSON). n/r = MAF not reported in the Ensembl variation record (EAF ≈ 0.03 in GCKD/METSIM: Schlosser 2023; Yin 2022).
+- Raw values: EUR r² 0.720858, D′ 0.959957; ALL r² 0.479698, D′ 0.914856; EAS r² 0.098069, D′ 0.741097.
+- **Reading:** strong LD in Europeans (r² 0.72, not 1.0) and near-independence in East Asians (r² 0.10) → the ERO1A H₂O₂
+  hypothesis (Sekula et al. 2020) is most parsimoniously an LD shadow of TXNDC16 Ala180Gly in European cohorts; conditional
+  regression on both variants is still required to exclude an independent ERO1A effect; EAS cohorts can separate the loci.
