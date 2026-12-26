@@ -1,3 +1,4 @@
+# 업데이트: 2026-12-26 19:10 KST — author ORCID (https://orcid.org/0009-0007-7658-6561) added to CITATION.cff; DOIs unchanged (v1.3 Version DOI 10.5281/zenodo.25646247; Concept DOI 10.5281/zenodo.25646246). No scientific content changed.
 cff-version: 1.2.0
 message: "If you use this dataset, manuscript or code, please cite this record and the prior structural audit it builds on."
 type: software
@@ -16,6 +17,7 @@ abstract: >-
 authors:
   - name: "Gilboda (@gilboda1)"
     alias: gilboda1
+    orcid: "https://orcid.org/0009-0007-7658-6561"
 version: "1.3"
 date-released: 2026-12-26
 # v1.3 (2026-12-26): ERO1A rs145600547 vs TXNDC16 rs117463339 LD re-check (scripts/check_ero1a_ld.py → results/ero1a_ld.json;

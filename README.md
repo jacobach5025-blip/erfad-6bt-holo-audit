@@ -1,6 +1,7 @@
 # ERFAD–6BT holo audit — AlphaFold 3 modelling of the ERFAD–ERp90–FAD–NADPH complex at Claude Conjecture #292
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25646247.svg)](https://doi.org/10.5281/zenodo.25646247)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0007--7658--6561-A6CE39.svg)](https://orcid.org/0009-0007-7658-6561)
 [![License: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![License: CC BY 4.0](https://img.shields.io/badge/data%20%26%20manuscript-CC%20BY%204.0-lightgrey.svg)](LICENSE-DATA)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-green.svg)](requirements.txt)
@@ -13,7 +14,7 @@ An open-science, reproducible computational audit of **Claude Conjecture #292** 
 for its role in protein degradation, may also brominate tryptophan"* — built on four **AlphaFold Server** jobs of the
 assembled **ERFAD (`FOXRED2`, Q8IWF2) + ERp90 (`TXNDC16`, Q9P2K2) + FAD + NADPH** holo complex.
 
-**Author:** Gilboda (@gilboda1), Ph.D. · **Version 1.3 · 2026-12-26** · **업데이트: 2026-12-26 12:38 KST** · **Status:** computational preprint (not peer reviewed; no wet-lab data)
+**Author:** Gilboda (@gilboda1), Ph.D. · **ORCID:** [0009-0007-7658-6561](https://orcid.org/0009-0007-7658-6561) · **Version 1.3 · 2026-12-26** · **업데이트: 2026-12-26 19:10 KST** · **Status:** computational preprint (not peer reviewed; no wet-lab data)
 
 **DOI (v1.3):** [`10.5281/zenodo.25646247`](https://doi.org/10.5281/zenodo.25646247) · **Concept DOI (all versions):** [`10.5281/zenodo.25646246`](https://doi.org/10.5281/zenodo.25646246) · **Zenodo record:** <https://zenodo.org/records/25646247>
 
@@ -230,6 +231,8 @@ the FAD pocket, and the burial of `Ile336`/`Val177`.
 
 Version DOI (v1.3): [`10.5281/zenodo.25646247`](https://doi.org/10.5281/zenodo.25646247) · Concept DOI (all versions): [`10.5281/zenodo.25646246`](https://doi.org/10.5281/zenodo.25646246) · Zenodo record: <https://zenodo.org/records/25646247>
 
+**Author ORCID:** [0009-0007-7658-6561](https://orcid.org/0009-0007-7658-6561)
+
 See [`CITATION.cff`](CITATION.cff) for the machine-readable record.
 
 ## Licence
@@ -246,7 +249,7 @@ See [`CITATION.cff`](CITATION.cff) for the machine-readable record.
 
 > 본 저장소는 Anthropic **Claude Conjecture #292**("인간 ERFAD는 단백질 분해 관여 플라보단백질이지만 트립토판을 브롬화할 수도 있다")를
 > 위해 **AlphaFold Server**로 ERFAD(`FOXRED2`)·ERp90(`TXNDC16`)·FAD·NADPH **holo 복합체**를 4회 모델링하고, 그 원시 출력에서
-> 모든 수치를 단일 스크립트로 재계산한 **오픈사이언스 패키지**입니다(2026-12-26, v1.3, Gilboda @gilboda1, 약학박사 · **업데이트: 2026-12-26 12:38 KST**).
+> 모든 수치를 단일 스크립트로 재계산한 **오픈사이언스 패키지**입니다(2026-12-26, v1.3, Gilboda @gilboda1, 약학박사 · ORCID 0009-0007-7658-6561 · **업데이트: 2026-12-26 19:10 KST**).
 > **v1.2 정정:** v1.1의 "ARG403 릴레이 축" 해석을 **매몰형 극성 루프 스테이플**로 바로잡았습니다(Arg403 SASA 0.0 Å², FAD-C4a 12.74 Å, 후보 H-bond 5개, 염교 불성립, 릴레이 경로 3곳 단절).
 > **v1.3 추가:** ERO1A `rs145600547`(14:52,648,633–52,648,636)은 TXNDC16 `rs117463339` p.Ala180Gly(14:52,514,946)와 **133,687 bp(133.7 kb)** 떨어져 있고, 1000G Phase 3 LD는 유럽인 **D′ 0.960 · r² 0.721**(ALL 0.915 · 0.480)로 강하지만 동아시아인 **D′ 0.741 · r² 0.098**로 거의 독립입니다 — Sekula 2020의 ERO1A H₂O₂ 가설은 유럽 코호트에서 **TXNDC16 Ala180Gly의 LD 그림자**일 가능성이 가장 크며(조건부 회귀 필요), EAS 코호트에서 두 신호를 분리 검증할 수 있습니다. Arg403 분석 코드·검산 데이터 동봉, `inputs/04`에 `modelSeeds: [2058680146]` 명시, `inputs/05_af3_erp90_a180g.json`(ERp90 Ala180→Gly, seed 1356536054) 신규 추가.
 
