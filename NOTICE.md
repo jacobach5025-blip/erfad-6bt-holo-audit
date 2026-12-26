@@ -1,5 +1,7 @@
 # NOTICE — AlphaFold Server Output Terms of Use compliance and attribution
 
+**Version 1.1 · 업데이트: 2026-12-26 11:00 KST**
+
 ## 1. AlphaFold Server Output Terms of Use (clause 4 notice)
 
 **This information is subject to AlphaFold Server Output Terms of Use found at
@@ -17,7 +19,9 @@ templates, ZIP archives) are **not redistributed** in this repository. What we c
 
 - pairwise atom/residue distances, residue-contact lists, salt-bridge geometry;
 - per-position sequence identity from the provider-supplied unpaired MSA (first 2,000 records);
-- a van der Waals clearance grid (cavity search) and straight-line (ray-cast) clearance checks;
+- a van der Waals clearance grid (cavity search) and straight-line (ray-cast) clearance checks (v1.1: for the ray test
+  started on the FAD C4a atom, the FAD ligand atoms themselves are excluded from the collision set; the v1.0
+  self-inclusive value is kept only as a documented invalid record);
 - summaries, tables and figures derived from the above.
 
 ### Use restrictions acknowledged

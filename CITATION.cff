@@ -5,12 +5,15 @@ title: "AlphaFold 3 modelling of a closed, NADPH-bound ERFAD-ERp90 holo complex:
 abstract: >-
   AlphaFold Server models (four jobs) of the human ERFAD (FOXRED2, Q8IWF2) + ERp90 (TXNDC16, Q9P2K2) + FAD + NADPH holo
   complex at Claude Conjecture #292, with a single reproducibility script for all geometry, interface, deep-MSA
-  conservation, cavity-scan and escape-ray statistics.
+  conservation, cavity-scan and escape-ray statistics (v1.1: escape-ray self-collision fix and corrected gate hypothesis).
 authors:
   - name: "Gilboda (@gilboda1)"
     alias: gilboda1
-version: "1.0"
+version: "1.1"
 date-released: 2026-12-26
+# v1.1 (2026-12-26 11:00 KST): author degree corrected to Ph.D.; escape-ray self-collision bug fixed
+# (ray_escape exclude_mask, FAD ligand excluded for the FAD-C4a origin); NADPH gate-opening hypothesis
+# downgraded to a static-model null result (J2 3.93–4.71 Å vs J3 4.30–4.48 Å).
 license: MIT
 keywords:
   - ERFAD
@@ -29,7 +32,7 @@ url: "https://github.com/jacobach5025-blip/erfad-6bt-holo-audit"
 identifiers:
   - type: other
     value: "Zenodo DOI to be assigned at release"
-    description: "Zenodo archive of this repository (v1.0)"
+    description: "Zenodo archive of this repository (v1.1)"
 references:
   - type: generic
     title: "Independent 3D Structural, Evolutionary, and Secretome Audit of Human ERFAD (FOXRED2) and ERp90 (TXNDC16) as a Candidate Tryptophan 6-Brominase"
