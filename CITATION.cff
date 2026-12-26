@@ -1,4 +1,4 @@
-# 업데이트: 2026-12-26 19:10 KST — author ORCID (https://orcid.org/0009-0007-7658-6561) added to CITATION.cff; DOIs unchanged (v1.3 Version DOI 10.5281/zenodo.25646247; Concept DOI 10.5281/zenodo.25646246). No scientific content changed.
+# 업데이트: 2026-12-27 07:58 KST — author string aligned to "Gilboda (@gilboda1), Ph.D." to match Papers 2 & 3; author ORCID (https://orcid.org/0009-0007-7658-6561) kept; DOIs unchanged (v1.3 Version DOI 10.5281/zenodo.25646247; Concept DOI 10.5281/zenodo.25646246). No scientific content changed.
 cff-version: 1.2.0
 message: "If you use this dataset, manuscript or code, please cite this record and the prior structural audit it builds on."
 type: software
@@ -15,7 +15,7 @@ abstract: >-
   r² 0.721, EAS D′ 0.741 / r² 0.098, 133,687 bp apart), Arg403 analysis code and check data shipped, AF3 mutant inputs
   completed — seed stated in inputs/04 and new inputs/05_af3_erp90_a180g.json, ERp90 Ala180→Gly, seed 1356536054).
 authors:
-  - name: "Gilboda (@gilboda1)"
+  - name: "Gilboda (@gilboda1), Ph.D."
     alias: gilboda1
     orcid: "https://orcid.org/0009-0007-7658-6561"
 version: "1.3"
