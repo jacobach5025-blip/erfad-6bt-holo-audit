@@ -1,6 +1,6 @@
 # NOTICE — AlphaFold Server Output Terms of Use compliance and attribution
 
-**Version 1.1 · 업데이트: 2026-12-26 11:00 KST**
+**Version 1.2 · 업데이트: 2026-12-26 11:50 KST**
 
 ## 1. AlphaFold Server Output Terms of Use (clause 4 notice)
 
@@ -18,7 +18,9 @@ No modification was made to the AlphaFold Server output coordinates themselves, 
 templates, ZIP archives) are **not redistributed** in this repository. What we computed from the Output:
 
 - pairwise atom/residue distances, residue-contact lists, salt-bridge geometry;
-- per-position sequence identity from the provider-supplied unpaired MSA (first 2,000 records);
+- per-position sequence identity from the provider-supplied unpaired MSA (first 2,000 records, v1.1; full 5,992 records, v1.2);
+- v1.2: solvent accessibility (Shrake–Rupley SASA) of Arg403, Arg403 contact/H-bond graphs, and a Cα superposition of the
+  AlphaFold DB ERFAD and DarH models;
 - a van der Waals clearance grid (cavity search) and straight-line (ray-cast) clearance checks (v1.1: for the ray test
   started on the FAD C4a atom, the FAD ligand atoms themselves are excluded from the collision set; the v1.0
   self-inclusive value is kept only as a documented invalid record);
@@ -46,7 +48,11 @@ approved for clinical use. Nothing in this repository is medical advice.
 
 - **AlphaFold Server** — Google DeepMind and Isomorphic Labs (<https://alphafoldserver.com>).
 - **AlphaFold 3** — Abramson J, Adler J, Dunger J, et al. *Nature* 630:493–500 (2024), doi:10.1038/s41586-024-07487-w.
-- **UniProt** entries `Q8IWF2` (FOXRED2 / ERFAD) and `Q9P2K2` (TXNDC16 / ERp90).
+- **UniProt** entries `Q8IWF2` (FOXRED2 / ERFAD) and `Q9P2K2` (TXNDC16 / ERp90); also `A0A166ZN72` (DarH) and
+  `YHI42577.1` (OroF) for the v1.2 comparison.
+- **gnomAD v4** (Broad Institute), **NCBI ClinVar**, **Ensembl** and **Europe PMC** — queried 2026-12-26 (KST) for the human
+  variant and literature statements; **RCSB PDB** entries 2GV8, 2XLR, 4A9W, 4USR (canonical FMO structures).
+- **AlphaFold Protein Structure Database** — `Q8IWF2` v6 and `A0A166ZN72` (DarH).
 - **Prior structural audit** — Lucas Farias Rodrigues, *Independent 3D structural, evolutionary, and secretome audit of
   human ERFAD (FOXRED2) and ERp90 (TXNDC16) as a candidate tryptophan 6-brominase*, Zenodo
   [`10.5281/zenodo.25575661`](https://doi.org/10.5281/zenodo.25575661) (23 Dec 2026),

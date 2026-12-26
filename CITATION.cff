@@ -1,16 +1,23 @@
 cff-version: 1.2.0
 message: "If you use this dataset, manuscript or code, please cite this record and the prior structural audit it builds on."
 type: software
-title: "AlphaFold 3 modelling of a closed, NADPH-bound ERFAD-ERp90 holo complex: a gated, cation-lined halide chamber and a conserved ARG403 relay axis at Conjecture #292"
+title: "AlphaFold 3 modelling of a closed, NADPH-bound ERFAD-ERp90 holo complex: a gated, cation-lined halide chamber and a buried Arg403 polar loop staple at Conjecture #292"
 abstract: >-
   AlphaFold Server models (four jobs) of the human ERFAD (FOXRED2, Q8IWF2) + ERp90 (TXNDC16, Q9P2K2) + FAD + NADPH holo
   complex at Claude Conjecture #292, with a single reproducibility script for all geometry, interface, deep-MSA
-  conservation, cavity-scan and escape-ray statistics (v1.1: escape-ray self-collision fix and corrected gate hypothesis).
+  conservation, cavity-scan and escape-ray statistics (v1.1: escape-ray self-collision fix and corrected gate hypothesis;
+  v1.2: Arg403 reinterpreted as a fully buried polar loop staple — SASA 0.0 Å², five short polar contacts (candidate H-bonds; no
+  hydrogens so angles unverified; His400 O 3.48 Å borderline), no Arg403–Asp98 salt bridge,
+  the proposed relay chain broken at three sites — with DarH/OroF/FMO comparison, full 5,992-record MSA statistics,
+  gnomAD v4 / ClinVar human variants, hypothesis verdict and prepared AF3 R403A/K/Q/E mutant jobs).
 authors:
   - name: "Gilboda (@gilboda1)"
     alias: gilboda1
-version: "1.1"
+version: "1.2"
 date-released: 2026-12-26
+# v1.2 (2026-12-26 11:50 KST): Arg403 "relay axis" corrected to a buried polar loop staple (SASA 0.0 Å²; five candidate H-bonds;
+# no Arg403–Asp98 salt bridge; relay chain broken at three sites); DarH Arg347 / OroF R386-D93 comparison; full MSA
+# 99.64 % non-gap R; gnomAD v4 R403Q 24/1,613,828; hypothesis verdict; AF3 R403A/K/Q/E mutant job JSON (not yet run).
 # v1.1 (2026-12-26 11:00 KST): author degree corrected to Ph.D.; escape-ray self-collision bug fixed
 # (ray_escape exclude_mask, FAD ligand excluded for the FAD-C4a origin); NADPH gate-opening hypothesis
 # downgraded to a static-model null result (J2 3.93–4.71 Å vs J3 4.30–4.48 Å).
@@ -27,12 +34,15 @@ keywords:
   - Claude Conjecture 292
   - MSA conservation
   - catalytic chamber
+  - buried polar loop staple
+  - Arg403
+  - DarH
 repository-code: "https://github.com/jacobach5025-blip/erfad-6bt-holo-audit"   # replace jacobach5025-blip with the GitHub account that hosts the repository
 url: "https://github.com/jacobach5025-blip/erfad-6bt-holo-audit"
 identifiers:
   - type: other
     value: "Zenodo DOI to be assigned at release"
-    description: "Zenodo archive of this repository (v1.1)"
+    description: "Zenodo archive of this repository (v1.2)"
 references:
   - type: generic
     title: "Independent 3D Structural, Evolutionary, and Secretome Audit of Human ERFAD (FOXRED2) and ERp90 (TXNDC16) as a Candidate Tryptophan 6-Brominase"

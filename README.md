@@ -13,7 +13,9 @@ An open-science, reproducible computational audit of **Claude Conjecture #292** 
 for its role in protein degradation, may also brominate tryptophan"* — built on four **AlphaFold Server** jobs of the
 assembled **ERFAD (`FOXRED2`, Q8IWF2) + ERp90 (`TXNDC16`, Q9P2K2) + FAD + NADPH** holo complex.
 
-**Author:** Gilboda (@gilboda1), Ph.D. · **Version 1.1 · 2026-12-26** · **업데이트: 2026-12-26 11:00 KST** · **Status:** computational preprint (not peer reviewed; no wet-lab data)
+**Author:** Gilboda (@gilboda1), Ph.D. · **Version 1.2 · 2026-12-26** · **업데이트: 2026-12-26 11:50 KST** · **Status:** computational preprint (not peer reviewed; no wet-lab data)
+
+> **v1.2 correction (업데이트: 2026-12-26 11:50 KST).** v1.1 described the hyper-conserved ERFAD **Arg403** as the head of a surface-to-flavin "relay axis". A v1.2 3D re-analysis shows that Arg403 is a **fully buried core residue (SASA 0.0 Å²)** forming a **buried polar loop staple** (five short polar contacts — candidate H-bonds: Leu95 O 2.57, Asp98 O 2.86, Ser101 O 2.81, Tyr404 OH 2.83, His400 O 3.48 Å borderline; no hydrogens in AF3 coordinates, so donor–H–acceptor angles are unverified), **not a salt bridge** (Arg403 NH1–Asp98 backbone O 2.86 Å; OD1 4.27 Å, OD2 5.07 Å; Asp98 OD2–Ser101 OG 2.44 Å) and **not a relay** (the proposed chain is broken at three sites: Tyr404–Asn100 8.62 Å; Asn100–His400 side chain 7.13 Å; His400–FAD-C4a 8.22 Å; Phe402–Tyr404 not π-stacking, centroid 9.90 Å, 59.7°). All v1.0/v1.1 numbers unrelated to this interpretation (confidence, gate, interface, pocket scan, escape-ray fix, NADPH gate null result) are unchanged. See MANUSCRIPT.md §3.5 and §4.4, and `results/summary_tables.md` Tables 7–9 (Tables 6–8 of the Korean edition).
 
 ---
 
@@ -31,8 +33,20 @@ assembled **ERFAD (`FOXRED2`, Q8IWF2) + ERp90 (`TXNDC16`, Q9P2K2) + FAD + NADPH*
    anchor: **ERp90 Asp373 (91.4 %) – ERFAD Arg582/Arg583 (61.8 / 46.8 %)** at 2.52 / 3.43 Å.
 3. **Deep MSA separates signal from artefact.** The eight catalytic residues average **94.6 %** identity (n = 2,000 records) versus
    **42.6 %** for the surface patch on which AF3 repeatedly places the NPB 6-mer (global mean 48.9 %) → that patch is not a
-   substrate site. **Arg403 (99.9 %, 19 conserved Cα neighbours)** heads a hyper-conserved relay to the flavin
-   (403 → 98 → 101 → 102 → 402 → 404 → 100 → 400 → FAD-C4a). In ERp90, the strongest hotspot cluster
+   substrate site. **Arg403 is hyper-conserved** (99.9 %, 19 conserved Cα neighbours; 99.64 % non-gap, 2,188/2,196, gap 63.35 % in the
+   full 5,991-homologue MSA) — but in 3D it is a **buried polar loop staple, not a relay** (v1.2): SASA 0.0 Å², 41 heavy atoms within
+   6 Å, 12.74 Å from FAD-C4a, 14.10 Å from NADPH, 12.49 Å from ERp90; five short polar contacts (candidate H-bonds — no hydrogens in AF3 coordinates, so
+   donor–H–acceptor angles are unverified; His400 O 3.48 Å is borderline) — Leu95 O 2.57, Asp98 O 2.86, Ser101 O 2.81,
+   Tyr404 OH 2.83, His400 O 3.48 Å — clamp the 95–102 loop to the 398–404 loop (Phe398/Ile399/His400 pocket wall) and 444–448; no
+   Arg403–Asp98 salt bridge (backbone carbonyl O 2.86 Å; OD1 4.27 Å, OD2 5.07 Å); the v1.1 relay chain is broken at three sites
+   (Tyr404–Asn100 8.62 Å; Asn100–His400 side chain 7.13 Å / min 4.90 Å; His400–FAD-C4a 8.22 Å / FAD O2 4.95 Å). The staple is
+   conserved in DarH (Arg347, Cα 0.88 Å, buried, same contact distances) and, by sequence anchors only, in OroF (R386/D93); four
+   canonical FMO structures (2GV8/2XLR/4A9W/4USR) lack the loop motif (a sample of four only — not generalisable to the whole family). Human variants are rare only: gnomAD v4 R403Q 24/1,613,828 (rs371086793),
+   R403* 26 alleles, R403G 1 allele; ClinVar R403/D98 0 records; FOXRED2 LoF-tolerant (pLI 1.1×10⁻⁶, LOEUF 0.819). Verdict:
+   loop stabilization **high**; direct **proton** relay **very low** (three breaks); direct **electron** relay **insufficient
+   evidence** (tunnelling is not formally excluded by distance alone, but there are no experimental or quantum-chemical data);
+   substrate/halide selectivity **low/indirect**.
+   In ERp90, the strongest hotspot cluster
    (His173 97.4 %, Arg174 97.2 %, Met177 89.5 %, Glu178 96.9 %, **Ala180 94.1 % = rs117463339**, Phe189 98.8 %, Leu134 96.0 %)
    surrounds the Ala180 GWAS site; no thioredoxin CXXC motif is present.
 4. **The holo pocket has no straight-line route to solvent.** A grid cavity scan of the holo six-mer finds the **catalytic chamber 5.31 Å from FAD-C4a**
@@ -43,6 +57,24 @@ assembled **ERFAD (`FOXRED2`, Q8IWF2) + ERp90 (`TXNDC16`, Q9P2K2) + FAD + NADPH*
    No straight-line tunnel exists in the static holo model; **curved tunnels and dynamic opening of the Ile79–Phe398 gate are not
    excluded** and remain hypotheses for MD/experiment — in these static models no NADPH-dependent gate-opening difference is
    observed (J2 3.93–4.71 Å vs J3 4.30–4.48 Å).
+
+### Changes in v1.2 (업데이트: 2026-12-26 11:50 KST)
+
+- **Arg403 interpretation corrected** from a "relay axis" to a **buried polar loop staple** (see the correction notice above; MANUSCRIPT.md
+  §3.4–§3.5, §4.2, §4.4, §4.5; Tables 6–8 in the manuscript and in the Korean edition, Tables 7–9 in `results/summary_tables.md`).
+- **New Methods §2.6** documents the Arg403 3D anatomy (contacts, Shrake–Rupley SASA, H-bond graph, holo/apo and model checks),
+  the DarH superposition (sequence-anchored Kabsch, 341 Cα, RMSD 1.45 Å), the full 5,992-record MSA statistics and the gnomAD v4 /
+  ClinVar / Europe PMC queries (2026-12-26 KST); COSMIC and patents `[unverified]`.
+- **New hypothesis verdict table** (structure/loop-staple high; direct proton relay very low, three breaks; direct electron relay
+  insufficient evidence; selectivity low/indirect) and a static-geometry R403A/K/Q/E substitution proxy.
+- **Denominator and wording notes:** `99.9 %` is the v1.1 script figure (first n = 2,000 MSA records, gap-normalised non-gap);
+  `99.64 %` is the v1.2 full-MSA figure (2,188/2,196 non-gap, gap 63.35 %). The `RELAY = [403, 98, 101, 102, 402, 404, 100, 400]`
+  list in `scripts/analyze_af3_suite.py` was a pre-specified conservation list, **not** a 3D-continuity test.
+- **New AF3 mutant job file** `inputs/04_af3_arg403_mutants.json` (four job objects: R403A, R403K, R403Q, R403E; holo six-mer
+  composition) — prepared, not yet run. Wet-lab order: fold/expression/FAD binding first, then R403Q/R403K activity and HDX-MS.
+- **Unchanged:** `figures/*`, `scripts/analyze_af3_suite.py`, `results/verified_numbers.json` (the JSON key `relay_axis` keeps its v1.1
+  name; its MSA identity values stay valid). Figure 2 (`Relay403` … row labels) and Figure 3 (`ARG403 relay axis` panel title) keep
+  the v1.1 wording in the artwork; the Korean edition captions footnote this explicitly.
 
 ### Changes in v1.1 (업데이트: 2026-12-26 11:00 KST)
 
@@ -68,16 +100,17 @@ All numbers are recomputed from the raw AlphaFold Server output by one script �
 | Path | Content |
 | --- | --- |
 | [`MANUSCRIPT.md`](MANUSCRIPT.md) | English preprint (Abstract, Introduction, Methods, Results, Discussion, Limitations, Data & Code Availability, References, AF3 Terms Notice) |
-| [`MANUSCRIPT_KO.pdf`](MANUSCRIPT_KO.pdf) | Korean research-paper edition v1.1 (13 pages, A4, 4 figures, 8 tables, `업데이트: 2026-12-26 11:00 KST` on cover/header/footer/version history) |
+| [`MANUSCRIPT_KO.pdf`](MANUSCRIPT_KO.pdf) | Korean research-paper edition v1.2 (17 pages, A4, 4 figures, 11 tables, `업데이트: 2026-12-26 11:50 KST` on cover/header/footer/version history) |
 | [`inputs/01_erfad_erp90_fad_ndp_npb29.json`](inputs/01_erfad_erp90_fad_ndp_npb29.json) | AlphaFold Server job JSON — ERFAD + ERp90 + NPB(25–53) + FAD + NADPH (run 1; seed 1356536054) |
 | [`inputs/02_erfad_fad_ndp_npb6mer.json`](inputs/02_erfad_fad_ndp_npb6mer.json) | AlphaFold Server job JSON — ERFAD + NPB 6-mer (`WYKPAA`) + FAD + NADPH (seed 2058680146) |
 | [`inputs/03_erfad_fad_npb6mer_nondp.json`](inputs/03_erfad_fad_npb6mer_nondp.json) | AlphaFold Server job JSON — ERFAD + NPB 6-mer + FAD, **no NADPH** (seed 60651066) |
-| [`scripts/analyze_af3_suite.py`](scripts/analyze_af3_suite.py) | Single reproducibility script — recalculates every number in the manuscript |
+| [`inputs/04_af3_arg403_mutants.json`](inputs/04_af3_arg403_mutants.json) | AlphaFold Server job JSON **array** (4 jobs, v1.2): ERFAD R403A / R403K / R403Q / R403E + NPB 6-mer + FAD + NADPH — prepared, not yet run |
+| [`scripts/analyze_af3_suite.py`](scripts/analyze_af3_suite.py) | Single reproducibility script — recalculates every v1.1 number in the manuscript |
 | [`scripts/make_figures.py`](scripts/make_figures.py) | Regenerates Figures 1–4 from the verified JSON (+ MSA / holo CIF for two panels) |
 | [`results/verified_numbers.json`](results/verified_numbers.json) | Machine-readable results of the script (confidences, geometry, interface, conservation, cavities, rays) |
 | [`results/verified_numbers.md`](results/verified_numbers.md) | Markdown summary emitted by the same script run |
 | [`results/summary_tables.md`](results/summary_tables.md) | Curated result tables |
-| [`figures/`](figures) | `fig1_af3_runs_comparison.png`, `fig2_conservation.png`, `fig3_interface_relay.png`, `fig4_pocket_escape.png` |
+| [`figures/`](figures) | `fig1_af3_runs_comparison.png`, `fig2_conservation.png`, `fig3_interface_relay.png`, `fig4_pocket_escape.png` (Figure 2 and 3 labels retain the v1.1 word "relay"; values unchanged, interpretation corrected in v1.2) |
 | [`terms_of_use.md`](terms_of_use.md) | AlphaFold Server Output Terms of Use (verbatim) |
 | [`NOTICE.md`](NOTICE.md) | Compliance notice (AF3 terms clause 4) and attribution |
 | [`CITATION.cff`](CITATION.cff), [`LICENSE`](LICENSE), [`LICENSE-DATA`](LICENSE-DATA) | Citation metadata and licences |
@@ -131,7 +164,7 @@ Glide, etc.) and no MD was run — consistent with the AlphaFold Server Output T
 | Structures | AlphaFold DB v6 **monomers** (ERFAD, ERp90, DarH) + PDB crystals; Foldseek AFDB50/PDB100 | **AlphaFold Server co-folding** of the **holo complex** ERFAD + ERp90 + FAD + NADPH (+ NPB peptide), two runs + no-NADPH control |
 | Active site | Foldseek conservation of 14 chamber residues; 155 Å³ chamber; rigid L-Trp fit; `Ile336Met`, `Val177Ile`, disulfides | **NADPH-bound holo geometry** (FAD(N5)–NADPH 4.91 Å, Glu227–C4N 2.71 Å), **narrowed gate** (Ile79–Phe398 5.59 → 4.06 Å), **no straight-line exit** (0/200 escape rays from the chamber centre and from FAD-C4a with FAD excluded), carbon-wall / Coulomb ranking of 8 cavities |
 | ERp90 | Not complexed; Domain-1 discussion of Ala180/Thr186 | **ERFAD–ERp90 interface in one coordinate frame** (86 ↔ 95 residues), **ERp90 is 25.38 Å from FAD-C4a**, **six interfacial salt bridges** (anchor Asp373–Arg582/Arg583), **Ala180 hotspot cluster**, CXXC absence verified |
-| Conservation | Foldseek structural homolog clade statistics (Fisher tests) | **Deep-MSA per-position identity** (AF3 MSA, n = 2,000): catalytic-8 94.6 % vs **NPB-patch 42.6 % (false-positive filter)**; **Arg403 relay axis** (99.9 %) |
+| Conservation | Foldseek structural homolog clade statistics (Fisher tests) | **Deep-MSA per-position identity** (AF3 MSA, n = 2,000 and full 5,992): catalytic-8 94.6 % vs **NPB-patch 42.6 % (false-positive filter)**; **Arg403 — buried polar loop staple (v1.2; 99.64 % non-gap R)**, not a relay |
 | Reproducibility | `verify_numbers.py`, figures | One NumPy script recomputing all manuscript numbers from raw AF3 output; results: `results/verified_numbers.json` |
 
 Where the two studies overlap they agree: no ERp90 atom near the flavin in complex, the canonical chamber residues lining
@@ -145,11 +178,11 @@ the FAD pocket, and the burial of `Ile336`/`Val177`.
 @misc{gilboda2026erfad6btholo,
   author       = {Gilboda (@gilboda1)},
   title        = {AlphaFold 3 modelling of a closed, NADPH-bound ERFAD--ERp90 holo complex:
-                  a gated, cation-lined halide chamber and a conserved ARG403 relay axis at Conjecture #292},
+                  a gated, cation-lined halide chamber and a buried Arg403 polar loop staple at Conjecture #292},
   year         = {2026},
   month        = dec,
   publisher    = {Zenodo},
-  version      = {1.1},
+  version      = {1.2},
   doi          = {10.5281/zenodo.XXXXXXXXX}
 }
 ```
@@ -170,7 +203,8 @@ See [`CITATION.cff`](CITATION.cff) for the machine-readable record.
 
 > 본 저장소는 Anthropic **Claude Conjecture #292**("인간 ERFAD는 단백질 분해 관여 플라보단백질이지만 트립토판을 브롬화할 수도 있다")를
 > 위해 **AlphaFold Server**로 ERFAD(`FOXRED2`)·ERp90(`TXNDC16`)·FAD·NADPH **holo 복합체**를 4회 모델링하고, 그 원시 출력에서
-> 모든 수치를 단일 스크립트로 재계산한 **오픈사이언스 패키지**입니다(2026-12-26, v1.1, Gilboda @gilboda1, 약학박사 · **업데이트: 2026-12-26 11:00 KST**).
+> 모든 수치를 단일 스크립트로 재계산한 **오픈사이언스 패키지**입니다(2026-12-26, v1.2, Gilboda @gilboda1, 약학박사 · **업데이트: 2026-12-26 11:50 KST**).
+> **v1.2 정정:** v1.1의 "ARG403 릴레이 축" 해석을 **매몰형 극성 루프 스테이플**로 바로잡았습니다(Arg403 SASA 0.0 Å², FAD-C4a 12.74 Å, 후보 H-bond 5개, 염교 불성립, 릴레이 경로 3곳 단절).
 
 **핵심 결과 4줄**
 
@@ -181,7 +215,15 @@ See [`CITATION.cff`](CITATION.cff) for the machine-readable record.
    **Asp454 OD2 25.38 Å**; GWAS 변이 3종 거리 **Ala180 18.75 Å · Thr186 27.90 Å · Asp564 34.30 Å**; 핵심 염교 **ERp90 Asp373(91.4 %)
    ↔ ERFAD Arg582/Arg583** 2.52/3.43 Å.
 3. **Deep MSA 보존도** — 촉매 8잔기 평균 **94.6 %** vs NPB 6-mer가 얹힌 표면 패치 **42.6 %**(전체 평균 48.9 %) → 패치는 기질 자리가 아님(거짓 양성 기각);
-   **Arg403(99.9 %, 고보존 이웃 19개)** 릴레이 축(403→98→101→102→402→404→100→400→FAD-C4a); ERp90 최상위 보존 핫스팟 클러스터
+   **Arg403**(2,000개 부분집합 99.9 %; 전체 5,991개 상동체 non-gap **99.64 %**, 2,188/2,196, gap 63.35 %)은 고보존이지만 3D에서는 **매몰형 극성 루프 스테이플**(v1.2):
+   SASA 0.0 Å², 6 Å 내 중원자 41개, FAD-C4a 12.74 Å · NADPH 14.10 Å · ERp90 12.49 Å; 5개의 짧은 극성 접촉(후보 H-bond — AF3에 수소 원자가 없어 각도 미검증; His400 O 3.48 Å 경계선)(Leu95 O 2.57 · Asp98 O 2.86 · Ser101 O 2.81 ·
+   Tyr404 OH 2.83 · His400 O 3.48 Å)로 95–102 루프를 398–404 루프(할라이드 포켓 벽 Phe398·Ile399·His400 포함)와 444–448에 고정.
+   `Arg403–Asp98 염교` 불성립(백본 카보닐 O 2.86 Å; 곁사슬 OD1 4.27 Å · OD2 5.07 Å; Asp98 OD2–Ser101 OG 2.44 Å); 제시된 릴레이 경로는
+   **3곳 단절**(Tyr404–Asn100 8.62 Å · Asn100–His400 곁사슬 7.13 Å/최소 4.90 Å · His400–FAD-C4a 8.22 Å/FAD O2 4.95 Å; Phe402–Tyr404 π-stacking 아님, centroid 9.90 Å).
+   DarH Arg347(Cα 0.88 Å, 매몰, 동일 접촉 거리)·OroF R386/D93(서열 앵커만)에 보존, canonical FMO 표본 4종(2GV8·2XLR·4A9W·4USR)에는 해당 루프 모티프 없음(전체 계열 일반화 불가).
+   인간 변이는 gnomAD v4 **R403Q 24/1,613,828**(rs371086793) · R403* 26 · R403G 1, ClinVar R403/D98 0건, FOXRED2 LoF-tolerant(pLI 1.1×10⁻⁶, LOEUF 0.819).
+   가설 판정: ① 구조 안정화 **높음** ②a 직접 양성자 릴레이 **매우 낮음**(3곳 단절) ②b 직접 전자 릴레이 **근거 부족**(터널링은 거리만으로 완전 기각 불가·실험/양자계산 근거 없음) ③ 기질/할라이드 선택성 **낮음/간접**.
+   ERp90 최상위 보존 핫스팟 클러스터
    His173·Arg174·Met177·Glu178·**Ala180(94.1 %, rs117463339)**·Phe189·Leu134, CXXC 모티프 부재.
 4. **Holo 포켓은 직선 경로가 차단됨** — 촉매 챔버는 FAD-C4a에서 **5.31 Å**(여유 반경 1.83 Å, 탄소벽 76.5 %, 정전기 프록시 **+0.372 e/Å**,
    벽 잔기 Ile79·Ser80·Trp99·Val256·Arg260·Phe398·His400·FAD); 챔버 중심에서 직선 탈출 경로 **0/200**(중앙 자유 도달 0.75 Å, 최대 2.50 Å),
