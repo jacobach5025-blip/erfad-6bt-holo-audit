@@ -1,4 +1,4 @@
-# Summary tables — ERFAD–6BT holo audit (v1.3, 2026-12-26 · 업데이트: 2026-12-26 12:22 KST)
+# Summary tables — ERFAD–6BT holo audit (v1.4, 2026-12-30 · 업데이트: 2026-12-30 21:05 KST)
 
 All residue numbers are **UniProt full-length** (ERFAD `Q8IWF2`, 684 aa; ERp90 `Q9P2K2`, 825 aa).
 Every value in Tables 1–6 is reproduced by `scripts/analyze_af3_suite.py`; see `results/verified_numbers.json` for the full record.
@@ -8,6 +8,8 @@ check data in `results/arg403/`); `verified_numbers.json` is unchanged
 from v1.1 (its key `relay_axis` keeps the v1.1 name and the MSA identity values, which remain valid).
 Table 10 (v1.3, ERO1A–TXNDC16 LD) comes from `scripts/check_ero1a_ld.py` → `results/ero1a_ld.json` (Ensembl REST, GRCh38, 1000 Genomes Phase 3).
 Model 0 is shown; ranges are over models 0–4.
+
+**v1.4 changes (errata / reframing; no number changed).** (1) `rs141268117-G` = **p.Thr186Pro** (not p.Thr186Ser; the VEP parser now matches the GWAS effect allele — `scripts/check_ero1a_ld.py`, regression test `scripts/test_check_ero1a_ld_vep.py` 9/9; `results/ero1a_ld.json` regenerated; Table 10). (2) Pocket scan stated as a balanced null result: in this static AF3 holo model, no straight-line escape path at 1.2 Å clearance was observed (median reach 0.75 Å, max 2.50 Å); neither a sealed catalytic chamber nor absence of a substrate-sized cavity can be concluded from straight-line rays alone; CAVER/MOLE deferred (Table 6). (3) NPB 6-mer patch conservation descriptive only — mean 42.640 %, SD 28.037 %, 95 % CI 22.584–62.696 %, t = −0.7061 vs 48.9 % (df 9, p = 0.4980), spatially adjacent residues; "false-positive rejection" wording removed (Table 5). (4) `modelSeeds` JSON-type note (inputs 01–03 strings, 04–05 integers; files unchanged; Table 1). (5) Title revised to "a gated flavin-adjacent pocket with no straight-line escape path".
 
 **v1.3 changes.** ERO1A `rs145600547` vs TXNDC16 `rs117463339` (p.Ala180Gly) and two rarer TXNDC16 variants: GRCh38
 coordinates, 1000 Genomes Phase 3 pairwise LD (EUR/ALL/EAS primary; AFR/AMR/SAS context) — Table 10. No v1.0–v1.2 value
@@ -33,6 +35,8 @@ FAD-C4a origin — corrected values in Table 6); NADPH gate-opening hypothesis d
 | J3 no-NADPH | `03_erfad_fad_npb6mer_nondp.json` | 60651066 | ERFAD · NPB 6-mer `WYKPAA` · FAD | 0.91 (0.91–0.92) | 0.84 | 0.95 |
 | J4 R403A/K/Q/E — **prepared, not run** | `04_af3_arg403_mutants.json` (4 jobs) | 2058680146 | ERFAD R403A/K/Q/E · NPB 6-mer `WYKPAA` · FAD · NADPH | — | — | — |
 | J5 ERp90 A180G — **prepared, not run** | `05_af3_erp90_a180g.json` (1 job) | 1356536054 | ERFAD · ERp90 A180G · NPB 25–53 · FAD · NADPH | — | — | — |
+
+**`modelSeeds` JSON-type note (v1.4).** `inputs/01`–`03` store `"modelSeeds"` as a list of strings (`["1356536054"]` etc.), `inputs/04`–`05` as integers (`[2058680146]`, `[1356536054]`); the seed values are identical and the files are left byte-identical (reproducibility hashes preserved).
 
 ## Table 2. Chain-pair ipTM (PAE_min, Å) — model 0
 
@@ -109,6 +113,8 @@ hypotheses to be tested by MD/experiment, not conclusions of this analysis.
 | ERp90 GWAS variants | **Ala180 94.1** (gap 71.0 %) · Asp564 49.2 (73.2 %) · Thr186 17.6 (72.1 %) |
 | ERp90 salt-bridge partners | Asp373 91.4 · Asp753 69.4 · Glu96 68.3 · Lys740 50.8 · Glu738 30.3 · Asp454 32.6 |
 
+**v1.4 note on the NPB-6-mer patch.** Mean 42.640 %, sample SD 28.037 %, 95 % CI 22.584–62.696 %; one-sample t-test against the ERFAD global mean 48.9 %: t = −0.7061, df 9, two-sided p = 0.4980. The ten residues are spatially adjacent (non-independent sample). Descriptive only — conservation alone cannot reject the patch as a false positive. The catalytic core (8 residues, 94.6 %) vs overall 48.9 % remains clearly separated.
+
 **Conserved-neighbour counts** (Cα ≤ 10 Å, neighbour identity ≥ 80 %, residue itself ≥ 80 %):
 ERFAD — residue 40: 22 (97.1 %), **Arg403: 19 (99.9 %)**, residue 399: 19 (85.3 %), Asn100: 19 (95.4 %), His400: 17 (87.9 %), residue 39: 17 (99.9 %), Phe398: 16 (94.1 %), Asn223: 16 (96.4 %), Ile79: 16 (87.5 %), residue 44: 16 (96.2 %).
 ERp90 — **Met177: 14 (89.5 %)** (rank 1 of ERp90), residue 636: 11 (98.2 %), Glu178: 11 (96.9 %), Arg174: 11 (97.2 %), residue 130: 11 (95.3 %), residue 126: 11 (81.0 %), His173: 10 (97.4 %), Ala180: 10 (94.1 %), Phe189: 8 (98.8 %), Leu134: 8 (96.0 %).
@@ -125,7 +131,7 @@ Parameters: Bondi vdW radii (C 1.70, N 1.55, O 1.52, S 1.80, P 1.80 Å); grid st
 | 3 | 1.94 | 9.97 | 34 | 50.0 | +0.400 | Tyr255, Lys363, Tyr364, Tyr391, NADPH |
 | 4 | 1.92 | 7.71 | 32 | 78.6 | +0.191 | Phe68, Leu184, Thr384, FAD |
 | 5 | 1.87 | 9.39 | 59 | 66.7 | +0.127 | Lys77, Glu227, Asn263, NADPH |
-| **6 (catalytic chamber)** | **1.83** | **5.31** | 24 | **76.5** | **+0.372** | **Ile79, Ser80, Trp99, Val256, Arg260, Phe398, His400, FAD** |
+| **6 (cavity closest to FAD-C4a)** | **1.83** | **5.31** | 24 | **76.5** | **+0.372** | **Ile79, Ser80, Trp99, Val256, Arg260, Phe398, His400, FAD** |
 | 7 | 1.70 | 6.66 | 10 | 69.2 | +0.234 | Thr384, Gly397, Phe398, FAD, NADPH |
 | 8 | 1.68 | 8.30 | 1 | 56.2 | +0.099 | Phe68, Gly183, Leu184, FAD |
 
@@ -133,7 +139,7 @@ Parameters: Bondi vdW radii (C 1.70, N 1.55, O 1.52, S 1.80, P 1.80 Å); grid st
 
 | Origin | Escaped / 200 | Median free reach (Å) | Max free reach (Å) | Origin clearance (Å) | Collision set |
 | --- | --- | --- | --- | --- | --- |
-| Catalytic chamber centre (rank 6) | **0 / 200** | 0.75 | 2.50 | 1.83 | all heavy atoms (ERFAD + FAD + NADPH) |
+| Rank-6 cavity centre (closest to FAD-C4a) | **0 / 200** | 0.75 | 2.50 | 1.83 | all heavy atoms (ERFAD + FAD + NADPH) |
 | FAD-C4a (v1.1) | **0 / 200** | 2.25 | 11.25 | 2.03 | FAD ligand atoms excluded |
 | FAD-C4a (v1.0 — INVALID) | 0 / 200 | 0.00 | 0.00 | −1.70 | all heavy atoms incl. the origin atom |
 
@@ -143,8 +149,7 @@ Parameters: Bondi vdW radii (C 1.70, N 1.55, O 1.52, S 1.80, P 1.80 Å); grid st
 > for this origin (nearest non-FAD atom: NADPH N7N, 2.03 Å) and the origin clearance is reported with every result. The
 > chamber-centre test (origin in free space, clearance 1.83 Å) is valid and unchanged.
 >
-> **Limitation.** A blocked straight ray shows only that no straight-line path exists in the static holo structure; it
-> does not exclude curved tunnels or dynamic opening of the Ile79–Phe398 gate.
+> **Limitation (v1.4, balanced).** In this static AF3 holo model, no straight-line escape path at 1.2 Å clearance was observed (median reach 0.75 Å, max 2.50 Å); neither a sealed catalytic chamber nor absence of a substrate-sized cavity can be concluded from straight-line rays alone. Straight-line rays are not curved-tunnel detection (CAVER/MOLE analyses are deferred to future work) and do not test dynamic opening of the Ile79–Phe398 gate. The rank-6 cluster holds 24 grid points at 0.25 Å spacing (≈ 0.38 Å³ of free-centre space); the grid-cluster count is not a cavity volume, and the maximum Coulomb proxy (+0.400) is at rank 3.
 
 ## Table 7. Arg403 buried polar loop staple — side-chain (CB–NH2) contacts ≤ 4.5 Å, model 0 (v1.2)
 
@@ -247,7 +252,7 @@ Source: Ensembl REST (`/variation/human/{rsid}`, `/vep/human/id/{rsid}`, `/ld/hu
 | --- | --- | --- | ---: | ---: | :---: | :---: | :---: |
 | **rs145600547** | ERO1A intron_variant (`ENSG00000197930`; indel CTCT/CT, minor allele CT) | 14:52,648,633–52,648,636 | 0.0249 | — | — | — | — |
 | **rs117463339** | TXNDC16 missense p.Ala180Gly (`ENSG00000087301`) | 14:52,514,946 | n/r | **133,687** | **0.960 / 0.721** | 0.915 / 0.480 | 0.741 / 0.098 |
-| rs141268117 | TXNDC16 missense p.Thr186Ser | 14:52,514,929 | 0.0012 | 133,704 | n/e | n/e | n/e |
+| rs141268117 | TXNDC16 missense p.Thr186Pro | 14:52,514,929 | 0.0012 | 133,704 | n/e | n/e | n/e |
 | rs61744423 | TXNDC16 missense p.Asp564Gly | 14:52,457,102 | 0.0090 | 191,531 | n/e | n/e | n/e |
 
 - Context populations, rs145600547 vs rs117463339: **AFR** D′ 0.874, r² 0.678 · **AMR** D′ 1.000, r² 0.495 · **SAS** D′ 0.885, r² 0.448.

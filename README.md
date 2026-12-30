@@ -14,13 +14,15 @@ An open-science, reproducible computational audit of **Claude Conjecture #292** 
 for its role in protein degradation, may also brominate tryptophan"* — built on four **AlphaFold Server** jobs of the
 assembled **ERFAD (`FOXRED2`, Q8IWF2) + ERp90 (`TXNDC16`, Q9P2K2) + FAD + NADPH** holo complex.
 
-**Author:** Gilboda (@gilboda1), Ph.D. · **ORCID:** [0009-0007-7658-6561](https://orcid.org/0009-0007-7658-6561) · **Version 1.3 · 2026-12-26** · **업데이트: 2026-12-26 19:10 KST** · **Status:** computational preprint (not peer reviewed; no wet-lab data)
+**Author:** Gilboda (@gilboda1), Ph.D. · **ORCID:** [0009-0007-7658-6561](https://orcid.org/0009-0007-7658-6561) · **Version 1.4 · 2026-12-30** · **업데이트: 2026-12-30 21:05 KST** · **Status:** computational preprint (not peer reviewed; no wet-lab data)
 
 **DOI (v1.3):** [`10.5281/zenodo.25646247`](https://doi.org/10.5281/zenodo.25646247) · **Concept DOI (all versions):** [`10.5281/zenodo.25646246`](https://doi.org/10.5281/zenodo.25646246) · **Zenodo record:** <https://zenodo.org/records/25646247>
 
 > **v1.2 correction (업데이트: 2026-12-26 11:50 KST).** v1.1 described the hyper-conserved ERFAD **Arg403** as the head of a surface-to-flavin "relay axis". A v1.2 3D re-analysis shows that Arg403 is a **fully buried core residue (SASA 0.0 Å²)** forming a **buried polar loop staple** (five short polar contacts — candidate H-bonds: Leu95 O 2.57, Asp98 O 2.86, Ser101 O 2.81, Tyr404 OH 2.83, His400 O 3.48 Å borderline; no hydrogens in AF3 coordinates, so donor–H–acceptor angles are unverified), **not a salt bridge** (Arg403 NH1–Asp98 backbone O 2.86 Å; OD1 4.27 Å, OD2 5.07 Å; Asp98 OD2–Ser101 OG 2.44 Å) and **not a relay** (the proposed chain is broken at three sites: Tyr404–Asn100 8.62 Å; Asn100–His400 side chain 7.13 Å; His400–FAD-C4a 8.22 Å; Phe402–Tyr404 not π-stacking, centroid 9.90 Å, 59.7°). All v1.0/v1.1 numbers unrelated to this interpretation (confidence, gate, interface, pocket scan, escape-ray fix, NADPH gate null result) are unchanged. See MANUSCRIPT.md §3.5 and §4.4, and `results/summary_tables.md` Tables 7–9 (Tables 6–8 of the Korean edition).
 
 > **v1.3 update (업데이트: 2026-12-26 12:22 KST).** Four additions; **no v1.0–v1.2 number changes**. (1) **ERO1A vs TXNDC16 linkage-disequilibrium (LD) re-check** — live Ensembl REST query (GRCh38, 1000 Genomes Phase 3; `scripts/check_ero1a_ld.py` → `results/ero1a_ld.json`): ERO1A `rs145600547` (14:52,648,633–52,648,636) lies **133,687 bp (133.7 kb)** from TXNDC16 `rs117463339` p.Ala180Gly (14:52,514,946) and is in strong LD in Europeans (**EUR D′ 0.960, r² 0.721**; ALL 0.915 / 0.480) but nearly independent in East Asians (**EAS D′ 0.741, r² 0.098**). The ERO1A H₂O₂ hypothesis (Sekula et al., 2020) is therefore most parsimoniously an **LD shadow** of TXNDC16 Ala180Gly in European cohorts; conditional regression is still required, and EAS cohorts can separate the two loci (MANUSCRIPT.md §2.8, §3.7, Table 9). (2) **Arg403 analysis code and check data** shipped in the package: `scripts/arg403/{struct_utils,align_darh,msa_analysis}.py` (logic unchanged; header path notes only) and `results/arg403/{arg403_summary.json,msa_arg403_summary.json,arg403_contacts_all.csv}`. (3) **AF3 mutant inputs completed**: `inputs/04_af3_arg403_mutants.json` now states the J2 seed `"modelSeeds": [2058680146]` in all four jobs; the new `inputs/05_af3_erp90_a180g.json` is the full J1 five-chain assembly with ERp90 **Ala180→Gly** (mature index 152; 173–187 `HRAVMEAAFVYGTTY` → `HRAVMEAGFVYGTTY`) and `"modelSeeds": [1356536054]` (prepared, not yet run). (4) `MANUSCRIPT.md`, `README.md`, `CITATION.cff`, `results/summary_tables.md` and `MANUSCRIPT_KO.pdf` synchronised to v1.3.
+
+> **v1.4 errata / reframing (업데이트: 2026-12-30 21:05 KST).** Correction build on v1.3; **no numerical result changed**. (1) **Nomenclature root-cause fix:** `scripts/check_ero1a_ld.py` picked the *first* VEP missense consequence without matching the GWAS effect allele, which turned `rs141268117-G` into p.Thr186Ser; fixed to select the effect allele (`effect_allele` in `VARIANTS`; regression test `scripts/test_check_ero1a_ld_vep.py`, 9/9) → **p.Thr186Pro**; `results/ero1a_ld.json` regenerated (Ensembl REST, 2026-12-30). (2) **Pocket scan reframed — balanced null result:** *"In this static AF3 holo model, no straight-line escape path at 1.2 Å clearance was observed (median reach 0.75 Å, max 2.50 Å); neither a sealed catalytic chamber nor absence of a substrate-sized cavity can be concluded from straight-line rays alone."* Straight-line rays ≠ curved-tunnel detection (CAVER/MOLE deferred). (3) **NPB 6-mer patch conservation reported descriptively:** mean 42.640 %, SD 28.037 %, 95 % CI 22.584–62.696 %, one-sample t = −0.7061 vs 48.9 % (df 9, two-sided p = 0.4980); the 10 residues are spatially adjacent (non-independent sample); the "false-positive rejection" wording is removed. (4) **`modelSeeds` type note:** inputs/01–03 store `"modelSeeds"` as strings, 04–05 as integers (files left unchanged). (5) **Title revised** to "… a gated flavin-adjacent pocket with no straight-line escape path …". See MANUSCRIPT.md "Errata and version history v1.4".
 
 ---
 
@@ -36,9 +38,10 @@ assembled **ERFAD (`FOXRED2`, Q8IWF2) + ERp90 (`TXNDC16`, Q9P2K2) + FAD + NADPH*
    replicated at 0.77), but the closest ERp90 atom to FAD-C4a is **Asp454(OD2) at 25.38 Å**. The three 6-BT GWAS substitutions sit
    18.75 Å (Ala180 → Phe547), 27.90 Å (Thr186) and 34.30 Å (Asp564 → Met622) from the nearest ERFAD surface. Strongest conserved
    anchor: **ERp90 Asp373 (91.4 %) – ERFAD Arg582/Arg583 (61.8 / 46.8 %)** at 2.52 / 3.43 Å.
-3. **Deep MSA separates signal from artefact.** The eight catalytic residues average **94.6 %** identity (n = 2,000 records) versus
-   **42.6 %** for the surface patch on which AF3 repeatedly places the NPB 6-mer (global mean 48.9 %) → that patch is not a
-   substrate site. **Arg403 is hyper-conserved** (99.9 %, 19 conserved Cα neighbours; 99.64 % non-gap, 2,188/2,196, gap 63.35 % in the
+3. **Deep MSA: the catalytic core is hyper-conserved, the NPB 6-mer patch is not.** The eight catalytic residues average **94.6 %** identity (n = 2,000 records)
+   versus **42.6 %** for the surface patch on which AF3 repeatedly places the NPB 6-mer (global mean 48.9 %). **Descriptive only:** the ten patch
+   residues are spatially adjacent (a non-independent sample); mean 42.640 %, SD 28.037 %, 95 % CI 22.584–62.696 %, one-sample t = −0.7061 against the
+   global mean 48.9 % (df 9, two-sided p = 0.4980) — conservation alone cannot reject the patch as a false positive. **Arg403 is hyper-conserved** (99.9 %, 19 conserved Cα neighbours; 99.64 % non-gap, 2,188/2,196, gap 63.35 % in the
    full 5,991-homologue MSA) — but in 3D it is a **buried polar loop staple, not a relay** (v1.2): SASA 0.0 Å², 41 heavy atoms within
    6 Å, 12.74 Å from FAD-C4a, 14.10 Å from NADPH, 12.49 Å from ERp90; five short polar contacts (candidate H-bonds — no hydrogens in AF3 coordinates, so
    donor–H–acceptor angles are unverified; His400 O 3.48 Å is borderline) — Leu95 O 2.57, Asp98 O 2.86, Ser101 O 2.81,
@@ -54,20 +57,39 @@ assembled **ERFAD (`FOXRED2`, Q8IWF2) + ERp90 (`TXNDC16`, Q9P2K2) + FAD + NADPH*
    In ERp90, the strongest hotspot cluster
    (His173 97.4 %, Arg174 97.2 %, Met177 89.5 %, Glu178 96.9 %, **Ala180 94.1 % = rs117463339**, Phe189 98.8 %, Leu134 96.0 %)
    surrounds the Ala180 GWAS site; no thioredoxin CXXC motif is present.
-4. **The holo pocket has no straight-line route to solvent.** A grid cavity scan of the holo six-mer finds the **catalytic chamber 5.31 Å from FAD-C4a**
-   (clearance 1.83 Å, carbon wall 76.5 %, formal-charge Coulomb proxy **+0.372 e Å⁻¹**, wall = Ile79, Ser80, Trp99, Val256,
-   Arg260, Phe398, His400, FAD) and **0 / 200 straight-line escape rays reach solvent** from the chamber centre (Fibonacci 200 directions;
-   clearance ≥ 1.2 Å; median free reach 0.75 Å, max 2.50 Å; origin clearance 1.83 Å), and likewise **0 / 200 from FAD-C4a with the
-   FAD ligand itself excluded** from the collision set (v1.1 fix; origin clearance 2.03 Å, median free reach 2.25 Å, max 11.25 Å).
-   No straight-line tunnel exists in the static holo model; **curved tunnels and dynamic opening of the Ile79–Phe398 gate are not
-   excluded** and remain hypotheses for MD/experiment — in these static models no NADPH-dependent gate-opening difference is
-   observed (J2 3.93–4.71 Å vs J3 4.30–4.48 Å).
+4. **Pocket scan — negative/null result, stated in balanced terms.** A grid cavity scan of the holo six-mer finds the cavity closest to FAD-C4a at **5.31 Å**
+   (rank 6 by clearance; clearance 1.83 Å; 24 grid points at 0.25 Å step; carbon wall 76.5 %, formal-charge Coulomb proxy **+0.372 e Å⁻¹**
+   versus the maximum +0.400 at rank 3; wall = Ile79, Ser80, Trp99, Val256, Arg260, Phe398, His400, FAD). **In this static AF3 holo model, no
+   straight-line escape path at 1.2 Å clearance was observed (median reach 0.75 Å, max 2.50 Å)** from that cavity centre (0/200 Fibonacci
+   directions), and likewise 0/200 from FAD-C4a with the FAD ligand itself excluded (v1.1 fix; origin clearance 2.03 Å, median free reach 2.25 Å,
+   max 11.25 Å). **Neither a sealed catalytic chamber nor absence of a substrate-sized cavity can be concluded from straight-line rays alone**
+   (a tryptophan side chain occupies ~120–140 Å³; its indole ring is ≈ 3.4 Å thick and ≈ 9 Å long). Straight-line rays are not curved-tunnel
+   detection — CAVER/MOLE analyses are deferred to future work — and dynamic opening of the Ile79–Phe398 gate is not tested here; in these
+   static models no NADPH-dependent gate-opening difference is observed (J2 3.93–4.71 Å vs J3 4.30–4.48 Å).
 5. **The ERO1A 6-BT locus is most likely an LD shadow of TXNDC16 Ala180Gly in Europeans (v1.3).** ERO1A `rs145600547`
    (intron_variant, MAF 0.0249, 14:52,648,633–52,648,636) is 133,687 bp (133.7 kb) from TXNDC16 `rs117463339` p.Ala180Gly
    (14:52,514,946); 1000 Genomes Phase 3 LD is strong in Europeans (D′ 0.960, r² 0.721; ALL 0.915 / 0.480) but nearly zero in
    East Asians (D′ 0.741, r² 0.098; AFR 0.874 / 0.678, AMR 1.000 / 0.495, SAS 0.885 / 0.448). No LD estimate exists for
-   rs141268117 (p.Thr186Ser, 133,704 bp) or rs61744423 (p.Asp564Gly, 191,531 bp) — null. Conditional regression on both
+   rs141268117 (p.Thr186Pro, 133,704 bp) or rs61744423 (p.Asp564Gly, 191,531 bp) — null. Conditional regression on both
    variants (GCKD/ARIC) is still needed to exclude an independent ERO1A effect; EAS cohorts can separate the signals.
+
+### Changes in v1.4 (업데이트: 2026-12-30 21:05 KST)
+
+- **Nomenclature root-cause fix (v1.4):** `scripts/check_ero1a_ld.py` now matches the VEP transcript consequence to the stated GWAS effect allele
+  (`VARIANTS[...]["effect_allele"]`; `parse_vep(..., prefer_allele=...)`). The v1.3 parser took the first missense consequence, which gave
+  `rs141268117-G` = p.Thr186Ser (the ultra-rare A allele); corrected to **p.Thr186Pro**. `results/ero1a_ld.json` regenerated (Ensembl REST,
+  2026-12-30). New regression test `scripts/test_check_ero1a_ld_vep.py` (9/9): rs141268117-G → p.Thr186Pro, rs7155490-T → p.Glu486Lys
+  (not p.Thr186Ser / p.Glu486Ter).
+- **Pocket-scan framing (v1.4):** balanced null result — in this static AF3 holo model, no straight-line escape path at 1.2 Å clearance was
+  observed (median reach 0.75 Å, max 2.50 Å; 0/200 from the rank-6 cavity closest to FAD-C4a, clearance 1.83 Å, 24 grid points at 0.25 Å step);
+  neither a sealed chamber nor absence of a substrate-sized cavity can be concluded from straight-line rays alone; CAVER/MOLE curved-tunnel
+  detection is deferred to future work.
+- **NPB 6-mer patch conservation (v1.4):** descriptive only — mean 42.640 %, SD 28.037 %, 95 % CI 22.584–62.696 %, one-sample t = −0.7061
+  vs the 48.9 % global mean (df 9, two-sided p = 0.4980); residues spatially adjacent (non-independent sample); "false-positive rejection"
+  wording removed. The catalytic core (8 residues, 94.6 %) vs overall 48.9 % remains clearly separated.
+- **Metadata note (v1.4):** `inputs/01–03` store `"modelSeeds"` as strings (`["1356536054"]`), `inputs/04–05` as integers (`[1356536054]`);
+  functionally equivalent, files left byte-identical to preserve hashes.
+- **Title (v1.4):** "a gated, cation-lined halide chamber" → "a gated flavin-adjacent pocket with no straight-line escape path".
 
 ### Changes in v1.3 (업데이트: 2026-12-26 12:22 KST)
 
@@ -136,7 +158,8 @@ All numbers are recomputed from the raw AlphaFold Server output by one script �
 | [`inputs/05_af3_erp90_a180g.json`](inputs/05_af3_erp90_a180g.json) | AlphaFold Server job JSON (v1.3, single job): J1 five-chain assembly with ERp90 **Ala180→Gly** (mature index 152) + `"modelSeeds": [1356536054]` — prepared, not yet run |
 | [`scripts/analyze_af3_suite.py`](scripts/analyze_af3_suite.py) | Single reproducibility script — recalculates every v1.1 number in the manuscript |
 | [`scripts/make_figures.py`](scripts/make_figures.py) | Regenerates Figures 1–4 from the verified JSON (+ MSA / holo CIF for two panels) |
-| [`scripts/check_ero1a_ld.py`](scripts/check_ero1a_ld.py) | v1.3 — re-queries Ensembl REST (GRCh38, 1000 Genomes Phase 3) for the ERO1A rs145600547 / TXNDC16 LD check → `results/ero1a_ld.json` (stdlib only) |
+| [`scripts/check_ero1a_ld.py`](scripts/check_ero1a_ld.py) | v1.3 — re-queries Ensembl REST (GRCh38, 1000 Genomes Phase 3) for the ERO1A rs145600547 / TXNDC16 LD check → `results/ero1a_ld.json` (stdlib only); **v1.4** — VEP consequence matched to the GWAS effect allele |
+| [`scripts/test_check_ero1a_ld_vep.py`](scripts/test_check_ero1a_ld_vep.py) | v1.4 — regression test: rs141268117-G → p.Thr186Pro, rs7155490-T → p.Glu486Lys (not Thr186Ser / Glu486Ter); 9/9 passed |
 | [`scripts/arg403/`](scripts/arg403) | v1.3 — Arg403 3D anatomy code: `struct_utils.py`, `align_darh.py`, `msa_analysis.py` (logic unchanged from the v1.2 analysis; header path notes only) |
 | [`results/ero1a_ld.json`](results/ero1a_ld.json) | v1.3 — GRCh38 coordinates, consequences, distances and pairwise LD (EUR / ALL / EAS primary; AFR / AMR / SAS context) |
 | [`results/arg403/`](results/arg403) | v1.3 — Arg403 check data: `arg403_summary.json`, `msa_arg403_summary.json`, `arg403_contacts_all.csv` (270 contact rows + header) |
@@ -178,6 +201,9 @@ python3 scripts/make_figures.py --msa-erfad path/to/..._a.a3m --holo6 path/to/af
 # v1.3 — ERO1A rs145600547 vs TXNDC16 LD, from a live Ensembl REST query (runs as-is; stdlib only)
 python3 scripts/check_ero1a_ld.py --out results/ero1a_ld.json
 
+# v1.4 — VEP effect-allele regression test (no network needed)
+python3 scripts/test_check_ero1a_ld_vep.py
+
 # v1.3 — Arg403 3D anatomy (run from a working dir holding the AF3 folders named in each script header;
 #        copy or symlink scripts/arg403/ as ./arg403)
 python3 scripts/arg403/msa_analysis.py     # needs af3/msas/fold_erfad_erp90_fad_ndp_npb29_unpaired_msa_chains_a.a3m
@@ -206,7 +232,7 @@ Glide, etc.) and no MD was run — consistent with the AlphaFold Server Output T
 | Structures | AlphaFold DB v6 **monomers** (ERFAD, ERp90, DarH) + PDB crystals; Foldseek AFDB50/PDB100 | **AlphaFold Server co-folding** of the **holo complex** ERFAD + ERp90 + FAD + NADPH (+ NPB peptide), two runs + no-NADPH control |
 | Active site | Foldseek conservation of 14 chamber residues; 155 Å³ chamber; rigid L-Trp fit; `Ile336Met`, `Val177Ile`, disulfides | **NADPH-bound holo geometry** (FAD(N5)–NADPH 4.91 Å, Glu227–C4N 2.71 Å), **narrowed gate** (Ile79–Phe398 5.59 → 4.06 Å), **no straight-line exit** (0/200 escape rays from the chamber centre and from FAD-C4a with FAD excluded), carbon-wall / Coulomb ranking of 8 cavities |
 | ERp90 | Not complexed; Domain-1 discussion of Ala180/Thr186 | **ERFAD–ERp90 interface in one coordinate frame** (86 ↔ 95 residues), **ERp90 is 25.38 Å from FAD-C4a**, **six interfacial salt bridges** (anchor Asp373–Arg582/Arg583), **Ala180 hotspot cluster**, CXXC absence verified |
-| Conservation | Foldseek structural homolog clade statistics (Fisher tests) | **Deep-MSA per-position identity** (AF3 MSA, n = 2,000 and full 5,992): catalytic-8 94.6 % vs **NPB-patch 42.6 % (false-positive filter)**; **Arg403 — buried polar loop staple (v1.2; 99.64 % non-gap R)**, not a relay |
+| Conservation | Foldseek structural homolog clade statistics (Fisher tests) | **Deep-MSA per-position identity** (AF3 MSA, n = 2,000 and full 5,992): catalytic-8 94.6 % vs **NPB-patch 42.6 % (low-conservation; descriptive, t = −0.7061, p = 0.4980 vs 48.9 %)**; **Arg403 — buried polar loop staple (v1.2; 99.64 % non-gap R)**, not a relay |
 | Reproducibility | `verify_numbers.py`, figures | One NumPy script recomputing all manuscript numbers from raw AF3 output; results: `results/verified_numbers.json` |
 
 Where the two studies overlap they agree: no ERp90 atom near the flavin in complex, the canonical chamber residues lining
@@ -220,7 +246,7 @@ the FAD pocket, and the burial of `Ile336`/`Val177`.
 @misc{gilboda2026erfad6btholo,
   author       = {Gilboda (@gilboda1)},
   title        = {AlphaFold 3 modelling of a closed, NADPH-bound ERFAD--ERp90 holo complex:
-                  a gated, cation-lined halide chamber and a buried Arg403 polar loop staple at Conjecture #292},
+                  a gated flavin-adjacent pocket with no straight-line escape path and a buried Arg403 polar loop staple at Conjecture #292},
   year         = {2026},
   month        = dec,
   publisher    = {Zenodo},
@@ -261,7 +287,7 @@ See [`CITATION.cff`](CITATION.cff) for the machine-readable record.
 2. **ERp90은 활성부위를 구성하지 않음** — 인터페이스 **ERFAD 86 ↔ ERp90 95잔기**(≤4.5 Å), ERp90의 FAD-C4a 최근접 원자는
    **Asp454 OD2 25.38 Å**; GWAS 변이 3종 거리 **Ala180 18.75 Å · Thr186 27.90 Å · Asp564 34.30 Å**; 핵심 염교 **ERp90 Asp373(91.4 %)
    ↔ ERFAD Arg582/Arg583** 2.52/3.43 Å.
-3. **Deep MSA 보존도** — 촉매 8잔기 평균 **94.6 %** vs NPB 6-mer가 얹힌 표면 패치 **42.6 %**(전체 평균 48.9 %) → 패치는 기질 자리가 아님(거짓 양성 기각);
+3. **Deep MSA 보존도** — 촉매 8잔기 평균 **94.6 %** vs NPB 6-mer가 얹힌 표면 패치 **42.6 %**(전체 평균 48.9 %). 패치 10잔기는 **서술적 관찰**: 평균 42.640 %, SD 28.037 %, 95% CI 22.584–62.696 %, 일표본 t=−0.7061(전체 평균 48.9 % 대비, df 9, 양측 p=0.4980). 10잔기가 공간적으로 인접해 독립 표본이 아니며 보존도만으로 패치를 거짓 양성으로 기각할 수 없다(v1.4: "거짓 양성 기각" 문구 제거);
    **Arg403**(2,000개 부분집합 99.9 %; 전체 5,991개 상동체 non-gap **99.64 %**, 2,188/2,196, gap 63.35 %)은 고보존이지만 3D에서는 **매몰형 극성 루프 스테이플**(v1.2):
    SASA 0.0 Å², 6 Å 내 중원자 41개, FAD-C4a 12.74 Å · NADPH 14.10 Å · ERp90 12.49 Å; 5개의 짧은 극성 접촉(후보 H-bond — AF3에 수소 원자가 없어 각도 미검증; His400 O 3.48 Å 경계선)(Leu95 O 2.57 · Asp98 O 2.86 · Ser101 O 2.81 ·
    Tyr404 OH 2.83 · His400 O 3.48 Å)로 95–102 루프를 398–404 루프(할라이드 포켓 벽 Phe398·Ile399·His400 포함)와 444–448에 고정.
@@ -272,15 +298,14 @@ See [`CITATION.cff`](CITATION.cff) for the machine-readable record.
    가설 판정: ① 구조 안정화 **높음** ②a 직접 양성자 릴레이 **매우 낮음**(3곳 단절) ②b 직접 전자 릴레이 **근거 부족**(터널링은 거리만으로 완전 기각 불가·실험/양자계산 근거 없음) ③ 기질/할라이드 선택성 **낮음/간접**.
    ERp90 최상위 보존 핫스팟 클러스터
    His173·Arg174·Met177·Glu178·**Ala180(94.1 %, rs117463339)**·Phe189·Leu134, CXXC 모티프 부재.
-4. **Holo 포켓은 직선 경로가 차단됨** — 촉매 챔버는 FAD-C4a에서 **5.31 Å**(여유 반경 1.83 Å, 탄소벽 76.5 %, 정전기 프록시 **+0.372 e/Å**,
-   벽 잔기 Ile79·Ser80·Trp99·Val256·Arg260·Phe398·His400·FAD); 챔버 중심에서 직선 탈출 경로 **0/200**(중앙 자유 도달 0.75 Å, 최대 2.50 Å),
-   FAD-C4a에서도 FAD 원자를 제외하면 **0/200**(중앙 2.25 Å, 최대 11.25 Å; v1.1 수정). 정적 holo 모델에 직선 통로가 없다는 뜻이며,
-   **곡선형 터널이나 Ile79–Phe398 게이트의 동적 개방은 배제하지 않는다** — 게이트 개폐와 동적 기질 진입은 MD·실험으로
-   검증할 가설이다.
+4. **Holo 포켓 — 음성(널) 결과, 균형 잡힌 서술** — FAD-C4a에 가장 가까운 공동은 **5.31 Å**(clearance 순위 6위, 여유 반경 1.83 Å, 0.25 Å 격자 24점, 탄소벽 76.5 %, 정전기 프록시 **+0.372 e/Å**, 최대 +0.400은 3위,
+   벽 잔기 Ile79·Ser80·Trp99·Val256·Arg260·Phe398·His400·FAD). **정적 AF3 holo 모델에서 1.2 Å 여유의 직선 탈출 경로가 관측되지 않았다(중앙 도달 0.75 Å, 최대 2.50 Å)** — 0/200 방향,
+   FAD-C4a에서도 FAD 원자를 제외하면 0/200(중앙 2.25 Å, 최대 11.25 Å; v1.1 수정). **직선 광선만으로는 밀폐된 촉매 챔버도, 기질 크기 공동의 부재도 결론지을 수 없다**(트립토판 곁사슬 ≈120–140 Å³, 인돌 고리 ≈3.4 × 9 Å)
+   — 직선 광선은 곡선 터널 검출이 아니며(CAVER/MOLE 분석은 향후 과제), Ile79–Phe398 게이트의 동적 개방은 검증하지 않는다(v1.4).
 5. **ERO1A 신호는 유럽인에서 TXNDC16 Ala180Gly의 LD 그림자** — ERO1A `rs145600547`(intron_variant, MAF 0.0249,
    14:52,648,633–52,648,636)과 TXNDC16 `rs117463339` p.Ala180Gly(14:52,514,946)의 거리는 **133,687 bp(133.7 kb)**;
    1000G Phase 3 LD **EUR D′ 0.960 · r² 0.721**, ALL 0.915 · 0.480, **EAS D′ 0.741 · r² 0.098**(AFR 0.874 · 0.678,
-   AMR 1.000 · 0.495, SAS 0.885 · 0.448). rs141268117(p.Thr186Ser, 133,704 bp)·rs61744423(p.Asp564Gly, 191,531 bp)는
+   AMR 1.000 · 0.495, SAS 0.885 · 0.448). rs141268117(p.Thr186Pro, 133,704 bp)·rs61744423(p.Asp564Gly, 191,531 bp)는
    LD 추정값 없음(null). 조건부 회귀 전에는 ERO1A 독립 효과를 0으로 둘 수 없고, EAS 코호트가 분리 검증 인구다(v1.3).
 
 **재현 방법**: `python3 scripts/analyze_af3_suite.py --run5 … --run5b … --holo6 … --nondp … --msa-erfad … --msa-erp90 … --apo-pdb …`

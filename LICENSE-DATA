@@ -26,10 +26,11 @@ https://creativecommons.org/licenses/by/4.0/legalcode
 
 Suggested attribution:
   Gilboda (@gilboda1). "AlphaFold 3 modelling of a closed, NADPH-bound
-  ERFAD–ERp90 holo complex: a gated, cation-lined halide chamber and a
-  buried Arg403 polar loop staple at Conjecture #292." Version 1.2, 2026-12-26
-  (업데이트: 2026-12-26 11:50 KST; supersedes v1.0/v1.1, where Arg403 was
-  titled a "relay axis").
+  ERFAD–ERp90 holo complex: a gated flavin-adjacent pocket with no
+  straight-line escape path and a buried Arg403 polar loop staple at
+  Conjecture #292." Version 1.4, 2026-12-30
+  (업데이트: 2026-12-30 21:05 KST; supersedes v1.2, where Arg403 was
+  titled a "relay axis", and the v1.3 title).
 
 IMPORTANT: AlphaFold Server output and derivatives contained in or derived
 into this work remain subject to the AlphaFold Server Output Terms of Use

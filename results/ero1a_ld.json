@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "#292 v1.3 — ERO1A rs145600547 vs TXNDC16 (ERp90) variant LD (Ensembl REST)",
-    "generated_at": "2026-12-26 12:10 KST",
+    "title": "#292 v1.4 — ERO1A rs145600547 vs TXNDC16 (ERp90) variant LD (Ensembl REST)",
+    "generated_at": "2026-12-30 21:05 KST",
     "source": "Ensembl REST API — https://rest.ensembl.org",
     "assembly": "GRCh38",
     "ld_reference_panel": "1000GENOMES:phase_3",
@@ -51,7 +51,9 @@
         ],
         "amino_acids": null,
         "protein_start": null,
-        "aa_change": null
+        "variant_allele": "-",
+        "aa_change": null,
+        "effect_allele": "CT"
       },
       "source_url_vep": "https://rest.ensembl.org/vep/human/id/rs145600547?content-type=application%2Fjson"
     },
@@ -82,17 +84,19 @@
         ],
         "amino_acids": "A/G",
         "protein_start": 180,
+        "variant_allele": "C",
         "aa_change": {
           "ref": "A",
           "alt": "G",
           "protein_position": 180,
           "hgvs_p": "p.Ala180Gly"
-        }
+        },
+        "effect_allele": "C"
       },
       "source_url_vep": "https://rest.ensembl.org/vep/human/id/rs117463339?content-type=application%2Fjson"
     },
     "rs141268117": {
-      "role": "TXNDC16 (ERp90) p.Thr186Ser — METSIM 6-BT variant (Yin 2022)",
+      "role": "TXNDC16 (ERp90) p.Thr186Pro (6-BT effect allele G) — METSIM 6-BT variant (Yin 2022)",
       "expected_gene": "TXNDC16",
       "name": "rs141268117",
       "assembly_name": "GRCh38",
@@ -116,14 +120,16 @@
         "consequence_terms": [
           "missense_variant"
         ],
-        "amino_acids": "T/S",
+        "amino_acids": "T/P",
         "protein_start": 186,
+        "variant_allele": "G",
         "aa_change": {
           "ref": "T",
-          "alt": "S",
+          "alt": "P",
           "protein_position": 186,
-          "hgvs_p": "p.Thr186Ser"
-        }
+          "hgvs_p": "p.Thr186Pro"
+        },
+        "effect_allele": "G"
       },
       "source_url_vep": "https://rest.ensembl.org/vep/human/id/rs141268117?content-type=application%2Fjson"
     },
@@ -154,12 +160,14 @@
         ],
         "amino_acids": "D/G",
         "protein_start": 564,
+        "variant_allele": "C",
         "aa_change": {
           "ref": "D",
           "alt": "G",
           "protein_position": 564,
           "hgvs_p": "p.Asp564Gly"
-        }
+        },
+        "effect_allele": "C"
       },
       "source_url_vep": "https://rest.ensembl.org/vep/human/id/rs61744423?content-type=application%2Fjson"
     }

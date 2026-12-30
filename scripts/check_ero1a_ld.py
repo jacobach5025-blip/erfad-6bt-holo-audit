@@ -66,18 +66,22 @@ VARIANTS = {
     "rs145600547": {
         "role": "ERO1A intronic indel — urine 6-BT lead (Sekula 2020, GCKD) / serum (ARIC)",
         "expected_gene": "ERO1A",
+        "effect_allele": "CT",
     },
     "rs117463339": {
         "role": "TXNDC16 (ERp90) p.Ala180Gly — plasma 6-BT lead (Schlosser 2023, GCKD; Yin 2022, METSIM)",
         "expected_gene": "TXNDC16",
+        "effect_allele": "C",
     },
     "rs141268117": {
-        "role": "TXNDC16 (ERp90) p.Thr186Ser — METSIM 6-BT variant (Yin 2022)",
+        "role": "TXNDC16 (ERp90) p.Thr186Pro (6-BT effect allele G) — METSIM 6-BT variant (Yin 2022)",
         "expected_gene": "TXNDC16",
+        "effect_allele": "G",
     },
     "rs61744423": {
         "role": "TXNDC16 (ERp90) p.Asp564Gly — METSIM 6-BT variant (Yin 2022), second GCKD signal (Schlosser 2023)",
         "expected_gene": "TXNDC16",
+        "effect_allele": "C",
     },
 }
 PARTNERS = [v for v in VARIANTS if v != INDEX_VARIANT]
@@ -139,8 +143,17 @@ def parse_variation(d: dict) -> dict:
     }
 
 
-def parse_vep(d: list) -> dict:
-    """Pick the leading coding consequence from an Ensembl VEP record."""
+def parse_vep(d: list, prefer_allele: str | None = None) -> dict:
+    """Pick the leading coding consequence from an Ensembl VEP record.
+
+    v1.4 fix (2026-12-30): Ensembl VEP returns one `transcript_consequences` entry per
+    alternate allele, in arbitrary order (e.g. for rs141268117 the ultra-rare A allele
+    T/S = p.Thr186Ser comes first, the 6-BT effect allele G T/P = p.Thr186Pro second;
+    for rs7155490 the stop-gained A allele E/* comes before the common T allele E/K).
+    The v1.3 parser took the first missense entry without matching the GWAS effect
+    allele, which is how `p.Thr186Ser` entered results/ero1a_ld.json.  `prefer_allele`
+    selects the consequence whose `variant_allele` equals the stated effect allele.
+    """
     if not isinstance(d, list) or not d:
         return {"status": "no_vep_record"}
     r = d[0]
@@ -153,15 +166,29 @@ def parse_vep(d: list) -> dict:
         "consequence_terms": None,
         "amino_acids": None,
         "protein_start": None,
+        "variant_allele": None,
     }
     tcs = r.get("transcript_consequences") or []
-    # prefer a missense / coding record on the canonical-like TXNDC16/ERO1A transcript
-    pick = None
-    for tc in tcs:
+
+    def _is_coding(tc: dict) -> bool:
         terms = tc.get("consequence_terms") or []
-        if tc.get("amino_acids") and ("missense_variant" in terms or "synonymous_variant" in terms):
-            pick = tc
-            break
+        return bool(tc.get("amino_acids")) and ("missense_variant" in terms or "synonymous_variant" in terms)
+
+    pick = None
+    # 1) coding consequence on the stated effect allele (any amino-acid consequence:
+    #    missense, synonymous, stop_gained, inframe indel ...)
+    if prefer_allele:
+        pa = str(prefer_allele).upper()
+        for tc in tcs:
+            if tc.get("amino_acids") and str(tc.get("variant_allele", "")).upper() == pa:
+                pick = tc
+                break
+    # 2) any coding consequence (kept only as a fallback for non-coding effect alleles)
+    if pick is None:
+        for tc in tcs:
+            if _is_coding(tc):
+                pick = tc
+                break
     if pick is None and tcs:
         pick = tcs[0]
     if pick:
@@ -172,6 +199,7 @@ def parse_vep(d: list) -> dict:
             "consequence_terms": pick.get("consequence_terms"),
             "amino_acids": pick.get("amino_acids"),
             "protein_start": pick.get("protein_start"),
+            "variant_allele": pick.get("variant_allele"),
         })
     return out
 
@@ -207,7 +235,7 @@ def main() -> int:
 
     out = {
         "meta": {
-            "title": "#292 v1.3 — ERO1A rs145600547 vs TXNDC16 (ERp90) variant LD (Ensembl REST)",
+            "title": "#292 v1.4 — ERO1A rs145600547 vs TXNDC16 (ERp90) variant LD (Ensembl REST)",
             "generated_at": now_kst,
             "source": "Ensembl REST API — https://rest.ensembl.org",
             "assembly": "GRCh38",
@@ -248,8 +276,9 @@ def main() -> int:
             rec["vep"] = {"status": f"error: {verr}"}
             out["errors"].append({"query": vurl, "error": verr})
         else:
-            v = parse_vep(vep)
+            v = parse_vep(vep, prefer_allele=info.get("effect_allele"))
             v["aa_change"] = aa_change_label(v.get("amino_acids"), v.get("protein_start"))
+            v["effect_allele"] = info.get("effect_allele")
             rec["vep"] = v
             rec["source_url_vep"] = vurl
         out["variants"][rsid] = rec
