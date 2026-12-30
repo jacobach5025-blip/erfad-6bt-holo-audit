@@ -1,8 +1,8 @@
 # NOTICE — AlphaFold Server Output Terms of Use compliance and attribution
 
-**Version 1.4 · 업데이트: 2026-12-30 21:05 KST**
+**Version 1.4 · 업데이트: 2026-12-30 22:35 KST**
 
-> **v1.4 note (2026-12-30 21:05 KST).** Errata/reframing build: `scripts/check_ero1a_ld.py` now matches the VEP consequence to the GWAS effect allele (rs141268117-G = p.Thr186Pro; regression test `scripts/test_check_ero1a_ld_vep.py`); pocket-scan and NPB-conservation wording balanced; `modelSeeds` JSON-type note; title revised. No number changed.
+> **v1.4 note (2026-12-30 22:35 KST).** Errata/reframing build: `scripts/check_ero1a_ld.py` now matches the VEP consequence to the GWAS effect allele (rs141268117-G = p.Thr186Pro; regression test `scripts/test_check_ero1a_ld_vep.py`); pocket-scan and NPB-conservation wording balanced; `modelSeeds` JSON-type note; title revised. No number changed.
 
 ## 1. AlphaFold Server Output Terms of Use (clause 4 notice)
 

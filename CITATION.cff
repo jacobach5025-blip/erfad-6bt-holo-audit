@@ -1,4 +1,4 @@
-# 업데이트: 2026-12-30 21:05 KST — v1.4 errata/reframing build: check_ero1a_ld.py VEP effect-allele fix (rs141268117-G = p.Thr186Pro, not Thr186Ser) + regression test; pocket-scan and NPB-conservation balanced wording; modelSeeds note; title revised. No number changed; DOIs unchanged (v1.3 Version DOI 10.5281/zenodo.25646247; Concept DOI 10.5281/zenodo.25646246).
+# 업데이트: 2026-12-30 22:35 KST — v1.4 errata/reframing build: check_ero1a_ld.py VEP effect-allele fix (rs141268117-G = p.Thr186Pro, not Thr186Ser) + regression test; pocket-scan and NPB-conservation balanced wording; modelSeeds note; title revised. No number changed; DOIs unchanged (v1.3 Version DOI 10.5281/zenodo.25646247; Concept DOI 10.5281/zenodo.25646246).
 cff-version: 1.2.0
 message: "If you use this dataset, manuscript or code, please cite this record and the prior structural audit it builds on."
 type: software

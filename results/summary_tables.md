@@ -1,4 +1,4 @@
-# Summary tables — ERFAD–6BT holo audit (v1.4, 2026-12-30 · 업데이트: 2026-12-30 21:05 KST)
+# Summary tables — ERFAD–6BT holo audit (v1.4, 2026-12-30 · 업데이트: 2026-12-30 22:35 KST)
 
 All residue numbers are **UniProt full-length** (ERFAD `Q8IWF2`, 684 aa; ERp90 `Q9P2K2`, 825 aa).
 Every value in Tables 1–6 is reproduced by `scripts/analyze_af3_suite.py`; see `results/verified_numbers.json` for the full record.

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "#292 v1.4 — ERO1A rs145600547 vs TXNDC16 (ERp90) variant LD (Ensembl REST)",
-    "generated_at": "2026-12-30 21:05 KST",
+    "generated_at": "2026-12-30 22:35 KST",
     "source": "Ensembl REST API — https://rest.ensembl.org",
     "assembly": "GRCh38",
     "ld_reference_panel": "1000GENOMES:phase_3",
